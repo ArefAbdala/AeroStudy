@@ -28,19 +28,18 @@ export function App() {
   else body = <PathScreen />;
   return (
     <div class="app">
-      {!immersive && (
+      {!immersive && <div class="chrome">
         <header class="top">
           <a class="logo" href="#/">Aero<span>Study</span></a>
           <span class="pill" title="Daily XP goal">⚡ {xpToday(s)}/{s.goal}</span>
           <span class="pill fire" title="Streak">🔥 {liveStreak(s)}</span>
           <span class="pill" title="Hearts">❤️ {s.hearts}</span>
-        </header>)}
-      <main id="main">{body}</main>
-      {!immersive && (
+        </header>
         <nav class="tabbar" aria-label="Main">
           {([['path', '#/', '🗺️', 'Path'], ['review', '#/review', '🧠', 'Review'], ['decks', '#/decks', '🗂️', 'Decks'], ['me', '#/me', '📈', 'Progress']] as const).map(([k, href, ic, l]) =>
             <a key={k} href={href} class={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined}><span aria-hidden>{ic}</span>{l}{k === 'review' && dueN > 0 && <b class="badge">{dueN > 99 ? '99+' : dueN}</b>}</a>)}
-        </nav>)}
+        </nav></div>}
+      <main id="main">{body}</main>
     </div>
   );
 }
