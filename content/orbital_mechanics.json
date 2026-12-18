@@ -4,172 +4,23 @@
  "icon": "🛸",
  "color": "#34d399",
  "items": [
-  {
-   "id": "orbt-mc-001",
-   "unit": "maneuvers",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "A spacecraft in a circular orbit uses a Hohmann transfer to reach a higher circular orbit. How many engine burns are required?",
-   "choices": [
-    "One",
-    "Two",
-    "Three",
-    "Continuous thrust"
-   ],
-   "answer": 1,
-   "explain": "Hohmann: ①Burn at periapsis to raise apogee: $$\\Delta v_1 = \\sqrt{\\frac{\\mu}{r_1}}\\left(\\sqrt{\\frac{2r_2}{r_1+r_2}}-1\\right)$$ ②Burn at apoapsis to circularize: $$\\Delta v_2 = \\sqrt{\\frac{\\mu}{r_2}}\\left(1-\\sqrt{\\frac{2r_1}{r_1+r_2}}\\right)$$ Minimum-energy two-burn transfer between co-planar circular orbits."
-  },
-  {
-   "id": "orbt-mc-002",
-   "unit": "orbit_equations",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "From the vis-viva equation, orbital velocity for a circular orbit at radius r is:",
-   "choices": [
-    "v = √(μ/r)",
-    "v = √(2μ/r)",
-    "v = μ/r",
-    "v = √(μ·r)"
-   ],
-   "answer": 0,
-   "explain": "Vis-viva: $$v^2 = \\mu\\left(\\frac{2}{r}-\\frac{1}{a}\\right)$$ For a circular orbit \\(r=a\\): $$v^2 = \\mu\\left(\\frac{2}{r}-\\frac{1}{r}\\right) = \\frac{\\mu}{r}$$ So \\(v_{circ}=\\sqrt{\\mu/r}\\). LEO (r≈6778 km): v≈7.67 km/s. GEO (r≈42164 km): v≈3.07 km/s."
-  },
-  {
-   "id": "orbt-mc-003",
-   "unit": "orbit_equations",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "In an elliptical orbit, orbital speed is maximum at:",
-   "choices": [
-    "Periapsis (closest approach)",
-    "Apoapsis (farthest point)",
-    "The semi-latus rectum",
-    "Speed is constant throughout"
-   ],
-   "answer": 0,
-   "explain": "Conservation of specific orbital energy: $$\\mathcal{E} = \\frac{v^2}{2}-\\frac{\\mu}{r} = -\\frac{\\mu}{2a} = \\text{const}$$ As r decreases at periapsis, kinetic energy increases. At periapsis \\(r_p=a(1-e)\\): $$v_p = \\sqrt{\\frac{\\mu}{a}\\cdot\\frac{1+e}{1-e}}$$"
-  },
-  {
-   "id": "orbt-mc-004",
-   "unit": "maneuvers",
-   "difficulty": "medium",
-   "kind": "mcq",
-   "prompt": "A bi-elliptic transfer is more ΔV-efficient than a Hohmann transfer when the orbit ratio r₂/r₁ exceeds approximately:",
-   "choices": [
-    "2.0",
-    "5.0",
-    "11.94",
-    "Any ratio > 1"
-   ],
-   "answer": 2,
-   "explain": "The critical ratio for bi-elliptic advantage is \\(r_2/r_1 \\approx 11.94\\). Above this, the indirect path through a highly eccentric intermediate orbit saves total ΔV despite using 3 burns. Below this threshold, Hohmann is more efficient. The savings at the threshold can reach ~8% ΔV."
-  },
-  {
-   "id": "orbt-mc-005",
-   "unit": "elements",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "Which orbital element determines the shape of an orbit?",
-   "choices": [
-    "Semi-major axis a",
-    "Eccentricity e",
-    "Inclination i",
-    "True anomaly ν"
-   ],
-   "answer": 1,
-   "explain": "Eccentricity defines shape: e=0 (circular), 0<e<1 (elliptical), e=1 (parabolic, escape), e>1 (hyperbolic). Semi-major axis a defines orbit SIZE and energy. Inclination i, RAAN Ω, argument of periapsis ω orient the orbit; true anomaly ν gives spacecraft position on it."
-  },
-  {
-   "id": "orbt-mc-006",
-   "unit": "elements",
-   "difficulty": "medium",
-   "kind": "mcq",
-   "prompt": "The orbital radius of geostationary orbit (GEO) is approximately:",
-   "choices": [
-    "6,371 km (Earth radius)",
-    "42,164 km from Earth center",
-    "384,400 km (lunar distance)",
-    "100,000 km"
-   ],
-   "answer": 1,
-   "explain": "GEO period = sidereal day = 86164 s. Kepler's Third Law: $$a = \\left(\\frac{\\mu T^2}{4\\pi^2}\\right)^{1/3} = \\left(\\frac{3.986\\times10^5\\times86164^2}{4\\pi^2}\\right)^{1/3} \\approx 42164 \\text{ km}$$ Altitude above surface ≈ 35,786 km."
-  },
-  {
-   "id": "orbt-fc-001",
-   "unit": "orbit_equations",
-   "difficulty": "easy",
-   "kind": "card",
-   "front": "State the vis-viva equation and explain what each term represents.",
-   "back": "$$v^2 = \\mu\\left(\\frac{2}{r}-\\frac{1}{a}\\right)$$\n\n• v = spacecraft speed at radius r\n• μ = GM = gravitational parameter\n• r = current distance from center\n• a = semi-major axis (defines orbit energy)\n\nSpecial cases:\n• Circular: r=a → v=√(μ/r)\n• Escape: a=∞ → v_esc=√(2μ/r)\n• At periapsis: r=a(1−e)\n• At apoapsis: r=a(1+e)"
-  },
-  {
-   "id": "orbt-fc-002",
-   "unit": "orbit_equations",
-   "difficulty": "easy",
-   "kind": "card",
-   "front": "State Kepler's Third Law and explain its practical implication for orbit period.",
-   "back": "$$T^2 = \\frac{4\\pi^2}{\\mu}a^3 \\implies T \\propto a^{3/2}$$\n\nPeriod scales with semi-major axis to the 3/2 power.\n\nExamples:\n• LEO at 400 km: T≈92 min\n• GEO at 42,164 km: T=24 hr (synchronous)\n• Moon at 384,400 km: T≈27.3 days\n• Doubling a multiplies T by 2^(3/2)≈2.83"
-  },
-  {
-   "id": "orbt-fc-003",
-   "unit": "elements",
-   "difficulty": "medium",
-   "kind": "card",
-   "front": "Name and briefly describe the six classical orbital elements.",
-   "back": "1. a — semi-major axis: orbit size and energy\n2. e — eccentricity: orbit shape (0=circle, <1=ellipse)\n3. i — inclination: tilt of orbital plane vs equator\n4. Ω — RAAN: right ascension of ascending node (orbit plane rotation)\n5. ω — argument of periapsis: orientation of ellipse in its plane\n6. ν or M — true or mean anomaly: spacecraft position on orbit\n\na,e define size+shape; i,Ω,ω orient in space; ν places craft on orbit."
-  },
-  {
-   "id": "orbt-tf-001",
-   "unit": "elements",
-   "difficulty": "easy",
-   "kind": "tf",
-   "prompt": "A geostationary (GEO) satellite appears stationary relative to a point on Earth's equator.",
-   "answer": true,
-   "explain": "TRUE. GEO satellites orbit the equatorial plane at the same angular rate as Earth's rotation (one revolution per sidereal day ≈ 86,164 s). This makes them appear fixed in the sky — ideal for communications. Conditions: circular orbit, equatorial (i=0°), altitude≈35,786 km, radius≈42,164 km."
-  },
-  {
-   "id": "orbt-tf-002",
-   "unit": "maneuvers",
-   "difficulty": "medium",
-   "kind": "tf",
-   "prompt": "A bi-elliptic transfer always requires less total delta-V than a Hohmann transfer.",
-   "answer": false,
-   "explain": "FALSE. Bi-elliptic is more efficient only when \\(r_2/r_1 > 11.94\\). For small orbit changes (e.g., LEO to LEO+100 km), the extra burn and intermediate apogee raise of a bi-elliptic transfer waste ΔV. For large changes (LEO to high Earth orbit), the indirect path saves ΔV via the Oberth effect."
-  },
-  {
-   "id": "orbt-tf-003",
-   "unit": "maneuvers",
-   "difficulty": "medium",
-   "kind": "tf",
-   "prompt": "The total delta-V for a Hohmann transfer from LEO (400 km) to GEO is approximately 3.9 km/s.",
-   "answer": true,
-   "explain": "Using \\(r_1=6778\\) km, \\(r_2=42164\\) km, \\(\\mu=398600\\) km³/s²:\n$$\\Delta v_1 \\approx 2.46\\text{ km/s},\\quad \\Delta v_2 \\approx 1.47\\text{ km/s}$$\nTotal \\(\\Delta v_{total} \\approx 3.93\\) km/s. This is the standard reference figure for LEO-to-GEO mission design."
-  },
-  {
-   "id": "orbt-mt-001",
-   "unit": "elements",
-   "difficulty": "medium",
-   "kind": "match",
-   "prompt": "Match each orbital element to what it describes:",
-   "pairs": [
-    [
-     "Semi-major axis (a)",
-     "Orbit size and total mechanical energy"
-    ],
-    [
-     "Eccentricity (e)",
-     "Orbit shape: 0=circle, <1=ellipse, ≥1=open"
-    ],
-    [
-     "Inclination (i)",
-     "Tilt of orbital plane relative to equatorial plane"
-    ],
-    [
-     "RAAN (Ω)",
-     "Longitude where orbit crosses equator going north"
-    ]
-   ],
-   "explain": "The 6 classical elements uniquely specify a Keplerian orbit: a,e define size+shape; i,Ω,ω orient it in inertial space; ν (or M) places the spacecraft on the orbit. These are the fundamental coordinates of astrodynamics and appear in every trajectory design tool."
-  }
+  {"id": "orbt-mc-001", "unit": "maneuvers", "difficulty": "easy", "kind": "mcq", "prompt": "A spacecraft in a circular orbit uses a Hohmann transfer to reach a higher circular orbit. How many engine burns are required?", "choices": ["One", "Two", "Three", "Continuous thrust"], "answer": 1, "explain": "Hohmann: ①Burn at periapsis to raise apogee: $$\\Delta v_1 = \\sqrt{\\frac{\\mu}{r_1}}\\left(\\sqrt{\\frac{2r_2}{r_1+r_2}}-1\\right)$$ ②Burn at apoapsis to circularize: $$\\Delta v_2 = \\sqrt{\\frac{\\mu}{r_2}}\\left(1-\\sqrt{\\frac{2r_1}{r_1+r_2}}\\right)$$ Minimum-energy two-burn transfer between co-planar circular orbits."},
+  {"id": "orbt-mc-002", "unit": "orbit_equations", "difficulty": "easy", "kind": "mcq", "prompt": "From the vis-viva equation, orbital velocity for a circular orbit at radius r is:", "choices": ["v = √(μ/r)", "v = √(2μ/r)", "v = μ/r", "v = √(μ·r)"], "answer": 0, "explain": "Vis-viva: $$v^2 = \\mu\\left(\\frac{2}{r}-\\frac{1}{a}\\right)$$ For a circular orbit \\(r=a\\): $$v^2 = \\mu\\left(\\frac{2}{r}-\\frac{1}{r}\\right) = \\frac{\\mu}{r}$$ So \\(v_{circ}=\\sqrt{\\mu/r}\\). LEO (r≈6778 km): v≈7.67 km/s. GEO (r≈42164 km): v≈3.07 km/s."},
+  {"id": "orbt-mc-003", "unit": "orbit_equations", "difficulty": "easy", "kind": "mcq", "prompt": "In an elliptical orbit, orbital speed is maximum at:", "choices": ["Periapsis (closest approach)", "Apoapsis (farthest point)", "The semi-latus rectum", "Speed is constant throughout"], "answer": 0, "explain": "Conservation of specific orbital energy: $$\\mathcal{E} = \\frac{v^2}{2}-\\frac{\\mu}{r} = -\\frac{\\mu}{2a} = \\text{const}$$ As r decreases at periapsis, kinetic energy increases. At periapsis \\(r_p=a(1-e)\\): $$v_p = \\sqrt{\\frac{\\mu}{a}\\cdot\\frac{1+e}{1-e}}$$"},
+  {"id": "orbt-mc-004", "unit": "maneuvers", "difficulty": "medium", "kind": "mcq", "prompt": "A bi-elliptic transfer is more ΔV-efficient than a Hohmann transfer when the orbit ratio r₂/r₁ exceeds approximately:", "choices": ["2.0", "5.0", "11.94", "Any ratio > 1"], "answer": 2, "explain": "Hohmann is always best below \\(r_2/r_1\\approx11.94\\). Between about 11.94 and 15.58 a bi-elliptic transfer wins only if its intermediate apoapsis is high enough; above about 15.58 any bi-elliptic transfer beats Hohmann. The saving is small (under ~8%) and costs an extra burn and a much longer transfer time."},
+  {"id": "orbt-mc-005", "unit": "elements", "difficulty": "easy", "kind": "mcq", "prompt": "Which orbital element determines the shape of an orbit?", "choices": ["Semi-major axis a", "Eccentricity e", "Inclination i", "True anomaly ν"], "answer": 1, "explain": "Eccentricity defines shape: e=0 (circular), 0<e<1 (elliptical), e=1 (parabolic, escape), e>1 (hyperbolic). Semi-major axis a defines orbit SIZE and energy. Inclination i, RAAN Ω, argument of periapsis ω orient the orbit; true anomaly ν gives spacecraft position on it."},
+  {"id": "orbt-mc-006", "unit": "elements", "difficulty": "medium", "kind": "mcq", "prompt": "The orbital radius of geostationary orbit (GEO) is approximately:", "choices": ["6,371 km (Earth radius)", "42,164 km from Earth center", "384,400 km (lunar distance)", "100,000 km"], "answer": 1, "explain": "GEO period = sidereal day = 86164 s. Kepler's Third Law: $$a = \\left(\\frac{\\mu T^2}{4\\pi^2}\\right)^{1/3} = \\left(\\frac{3.986\\times10^5\\times86164^2}{4\\pi^2}\\right)^{1/3} \\approx 42164 \\text{ km}$$ Altitude above surface ≈ 35,786 km."},
+  {"id": "orbt-fc-001", "unit": "orbit_equations", "difficulty": "easy", "kind": "card", "front": "State the vis-viva equation and explain what each term represents.", "back": "$$v^2 = \\mu\\left(\\frac{2}{r}-\\frac{1}{a}\\right)$$\n\n• v = spacecraft speed at radius r\n• μ = GM = gravitational parameter\n• r = current distance from center\n• a = semi-major axis (defines orbit energy)\n\nSpecial cases:\n• Circular: r=a → v=√(μ/r)\n• Escape: a=∞ → v_esc=√(2μ/r)\n• At periapsis: r=a(1−e)\n• At apoapsis: r=a(1+e)"},
+  {"id": "orbt-fc-002", "unit": "orbit_equations", "difficulty": "easy", "kind": "card", "front": "State Kepler's Third Law and explain its practical implication for orbit period.", "back": "$$T^2 = \\frac{4\\pi^2}{\\mu}a^3 \\implies T \\propto a^{3/2}$$\n\nPeriod scales with semi-major axis to the 3/2 power.\n\nExamples:\n• LEO at 400 km: T≈92 min\n• GEO at 42,164 km: T=24 hr (synchronous)\n• Moon at 384,400 km: T≈27.3 days\n• Doubling a multiplies T by 2^(3/2)≈2.83"},
+  {"id": "orbt-fc-003", "unit": "elements", "difficulty": "medium", "kind": "card", "front": "Name and briefly describe the six classical orbital elements.", "back": "1. a — semi-major axis: orbit size and energy\n2. e — eccentricity: orbit shape (0=circle, <1=ellipse)\n3. i — inclination: tilt of orbital plane vs equator\n4. Ω — RAAN: right ascension of ascending node (orbit plane rotation)\n5. ω — argument of periapsis: orientation of ellipse in its plane\n6. ν or M — true or mean anomaly: spacecraft position on orbit\n\na,e define size+shape; i,Ω,ω orient in space; ν places craft on orbit."},
+  {"id": "orbt-tf-001", "unit": "elements", "difficulty": "easy", "kind": "tf", "prompt": "A geostationary (GEO) satellite appears stationary relative to a point on Earth's equator.", "answer": true, "explain": "TRUE. GEO satellites orbit the equatorial plane at the same angular rate as Earth's rotation (one revolution per sidereal day ≈ 86,164 s). This makes them appear fixed in the sky — ideal for communications. Conditions: circular orbit, equatorial (i=0°), altitude≈35,786 km, radius≈42,164 km."},
+  {"id": "orbt-tf-002", "unit": "maneuvers", "difficulty": "medium", "kind": "tf", "prompt": "A bi-elliptic transfer always requires less total delta-V than a Hohmann transfer.", "answer": false, "explain": "FALSE. Bi-elliptic is more efficient only when \\(r_2/r_1 > 11.94\\). For small orbit changes (e.g., LEO to LEO+100 km), the extra burn and intermediate apogee raise of a bi-elliptic transfer waste ΔV. For large changes (LEO to high Earth orbit), the indirect path saves ΔV via the Oberth effect."},
+  {"id": "orbt-tf-003", "unit": "maneuvers", "difficulty": "medium", "kind": "tf", "prompt": "The total delta-V for a Hohmann transfer from LEO (400 km) to GEO is approximately 3.9 km/s.", "answer": true, "explain": "Using \\(r_1=6778\\) km, \\(r_2=42164\\) km, \\(\\mu=398600\\) km³/s²:\n$$\\Delta v_1 \\approx 2.46\\text{ km/s},\\quad \\Delta v_2 \\approx 1.47\\text{ km/s}$$\nTotal \\(\\Delta v_{total} \\approx 3.93\\) km/s. This is the standard reference figure for LEO-to-GEO mission design."},
+  {"id": "orbt-mt-001", "unit": "elements", "difficulty": "medium", "kind": "match", "prompt": "Match each orbital element to what it describes:", "pairs": [["Semi-major axis (a)", "Orbit size and total mechanical energy"], ["Eccentricity (e)", "Orbit shape: 0=circle, <1=ellipse, ≥1=open"], ["Inclination (i)", "Tilt of orbital plane relative to equatorial plane"], ["RAAN (Ω)", "Longitude where orbit crosses equator going north"]], "explain": "The 6 classical elements uniquely specify a Keplerian orbit: a,e define size+shape; i,Ω,ω orient it in inertial space; ν (or M) places the spacecraft on the orbit. These are the fundamental coordinates of astrodynamics and appear in every trajectory design tool."},
+  {"id": "orbt-num-001", "unit": "orbit_equations", "difficulty": "easy", "kind": "numeric", "prompt": "What is the circular orbital speed at 400 km altitude? (\\(\\mu=3.986\\times10^{14}\\) m³/s², Earth radius 6378 km)", "answer": 7668, "tol": 0.01, "units": "m/s", "explain": "$$v=\\sqrt{\\mu/r}=\\sqrt{\\frac{3.986\\times10^{14}}{6.778\\times10^{6}}}\\approx7668\\ \\text{m/s}$$ About 7.7 km/s, a period of ~92 minutes."},
+  {"id": "orbt-mc-007", "unit": "maneuvers", "difficulty": "medium", "kind": "mcq", "prompt": "Your spacecraft is in the same circular orbit as a target, but behind it. To catch up, you should:", "choices": ["Thrust prograde to speed up", "Thrust retrograde to drop to a lower, faster orbit, then re-raise it later", "Thrust radially", "Do nothing"], "answer": 1, "explain": "Speeding up raises your orbit and makes you slower overall. A lower orbit has a shorter period so you close the gap, and a later burn restores the orbit. This is the classic phasing manoeuvre."},
+  {"id": "orbt-mc-008", "unit": "maneuvers", "difficulty": "medium", "kind": "mcq", "prompt": "Why is it most efficient to perform an escape or large-energy burn at periapsis (the Oberth effect)?", "choices": ["Gravity is weaker there", "The spacecraft is moving fastest, so the same ΔV adds more energy (ΔE ≈ v·ΔV)", "Fuel burns better at low altitude", "Atmospheric drag helps"], "answer": 1, "explain": "The specific energy gained is about \\(v\\,\\Delta V\\), which is largest where v is highest, at periapsis."},
+  {"id": "orbt-tf-004", "unit": "orbit_equations", "difficulty": "easy", "kind": "tf", "prompt": "A satellite in a lower circular orbit travels faster than a satellite in a higher circular orbit.", "answer": true, "explain": "\\(v=\\sqrt{\\mu/r}\\): speed falls as radius grows, even though total energy increases with radius."},
+  {"id": "orbt-tf-005", "unit": "orbit_equations", "difficulty": "medium", "kind": "tf", "prompt": "Escape velocity from a given radius is \\(\\sqrt{2}\\) times the circular orbital velocity at that radius.", "answer": true, "explain": "\\(v_{esc}=\\sqrt{2\\mu/r}=\\sqrt2\\,v_{circ}\\). From 7.7 km/s LEO you need only ~3.2 km/s extra to escape."}
  ]
 }

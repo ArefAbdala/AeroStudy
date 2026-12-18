@@ -49,9 +49,10 @@ describe('app smoke', () => {
     while (!q('.stats3') && guard++ < 30) await answerCurrent();
     expect(guard).toBeLessThan(30);
     expect(q('.stats3')!.textContent).toContain('0mistakes');
-    expect(get().xp).toBeGreaterThanOrEqual(55); // 5 x 10 + 5 flawless bonus (lesson 1 has 5 items)
+    const n = Object.keys(get().srs).length;
+    expect(n).toBeGreaterThanOrEqual(3);
+    expect(get().xp).toBe(n * 10 + 5); // 10 per first-try item + 5 flawless bonus
     expect(Object.values(get().done)[0].stars).toBe(3);
-    expect(Object.keys(get().srs).length).toBe(5);
     expect(get().hearts).toBe(5);
     await go('#/'); expect(qa('a.node').length).toBe(2);
   });

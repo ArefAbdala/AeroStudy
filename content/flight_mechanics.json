@@ -4,133 +4,17 @@
  "icon": "✈️",
  "color": "#fbbf24",
  "items": [
-  {
-   "id": "fltm-mc-001",
-   "unit": "lateral",
-   "difficulty": "medium",
-   "kind": "mcq",
-   "prompt": "The Dutch roll mode in aircraft dynamics is primarily characterized as:",
-   "choices": [
-    "A pure yaw oscillation at constant roll angle",
-    "A slow exchange between kinetic and potential energy",
-    "A coupled oscillation of yaw, roll, and sideslip",
-    "A fast pitch/angle-of-attack oscillation"
-   ],
-   "answer": 2,
-   "explain": "Dutch roll is a lightly-damped oscillation coupling yaw ψ, roll φ, and sideslip β. Period typically 3–10 s. \\(\\zeta_{DR} < 0.08\\) is unacceptable (FAR 25). Yaw dampers increase ζ on swept-wing jets. The mode is most evident in swept-wing aircraft because sweep increases \\(C_{n\\beta}\\) relative to \\(C_{l\\beta}\\)."
-  },
-  {
-   "id": "fltm-mc-002",
-   "unit": "longitudinal",
-   "difficulty": "medium",
-   "kind": "mcq",
-   "prompt": "The phugoid mode of an aircraft is characterized by:",
-   "choices": [
-    "Fast, well-damped pitch oscillation",
-    "Slow, lightly-damped speed/altitude oscillation at nearly constant angle of attack",
-    "Coupled yaw and roll oscillation",
-    "Lateral divergence in bank angle"
-   ],
-   "answer": 1,
-   "explain": "Phugoid (Lanchester): exchange between kinetic and potential energy; α≈const. Period: $$T_{phugoid} \\approx \\frac{\\pi V_0\\sqrt{2}}{g}$$ At 150 m/s: T≈100 s. \\(\\zeta_{phugoid}\\approx0.05\\mbox{-}0.1\\) — very lightly damped but very slow. Altitude varies ±hundreds of feet over several minutes."
-  },
-  {
-   "id": "fltm-mc-003",
-   "unit": "longitudinal",
-   "difficulty": "medium",
-   "kind": "mcq",
-   "prompt": "An aircraft has positive static longitudinal stability if, when disturbed to higher α, it generates a nose-down pitching moment. This corresponds to:",
-   "choices": [
-    "Cmα < 0",
-    "Cmα > 0",
-    "Cmq < 0",
-    "CLα > 0"
-   ],
-   "answer": 0,
-   "explain": "Static longitudinal stability: $$C_{m_\\alpha} = \\frac{\\partial C_m}{\\partial\\alpha} < 0$$ A +α perturbation must generate negative (nose-down) ΔCm → aircraft returns to trim. Physically: \\(C_{m_\\alpha} \\propto (x_{cg}-x_{np})\\), so cg must be AHEAD of the neutral point. Static margin: \\(SM = x_{np}-x_{cg} > 0\\)."
-  },
-  {
-   "id": "fltm-mc-004",
-   "unit": "longitudinal",
-   "difficulty": "medium",
-   "kind": "mcq",
-   "prompt": "The short period mode of an aircraft involves:",
-   "choices": [
-    "Fast, well-damped oscillation in angle of attack and pitch rate at nearly constant airspeed",
-    "Slow, lightly-damped speed and altitude oscillation",
-    "Lateral divergence in bank angle",
-    "Coupled yaw-roll oscillation"
-   ],
-   "answer": 0,
-   "explain": "Short period: α and q oscillate while V≈const. Period typically 1–5 s. Well-damped: \\(\\zeta_{sp}\\approx0.3\\mbox{-}1.5\\). This is the dominant handling quality mode — pilots are most sensitive to it. Flying qualities specs (MIL-F-8785C) define Level 1/2/3 handling based on \\(\\omega_{n,sp}\\) and \\(\\zeta_{sp}\\)."
-  },
-  {
-   "id": "fltm-fc-001",
-   "unit": "longitudinal",
-   "difficulty": "medium",
-   "kind": "card",
-   "front": "Define static longitudinal stability and state the condition on Cmα.",
-   "back": "Static longitudinal stability: aircraft returns to trimmed angle of attack after a pitch disturbance without control input.\n\nStability condition: $$C_{m_\\alpha} = \\frac{\\partial C_m}{\\partial\\alpha} < 0$$\n\nPhysical requirement: cg must be AHEAD of the neutral point (np).\nStatic margin: $$SM = \\frac{x_{np}-x_{cg}}{\\bar{c}} > 0$$\n\nIf cg behind np (SM<0): statically unstable → needs active FBW (F-16, B-2, Eurofighter)."
-  },
-  {
-   "id": "fltm-fc-002",
-   "unit": "stability_modes",
-   "difficulty": "medium",
-   "kind": "card",
-   "front": "Name and briefly characterize the four main aircraft stability modes.",
-   "back": "Longitudinal:\n1. Phugoid: T≈100s, lightly damped (ζ≈0.05-0.1), speed/altitude oscillation, α≈const\n2. Short period: T≈1-5s, well-damped (ζ≈0.3-1.5), angle-of-attack/pitch-rate oscillation\n\nLateral-directional:\n3. Dutch roll: oscillatory yaw-roll-sideslip, lightly damped, requires yaw damper\n4. Spiral mode: non-oscillatory, slow bank angle divergence or convergence\n\nPlus: roll subsidence — non-oscillatory rapid roll damping after lateral disturbance."
-  },
-  {
-   "id": "fltm-fc-003",
-   "unit": "performance",
-   "difficulty": "medium",
-   "kind": "card",
-   "front": "Write the Breguet range equation for a jet aircraft and explain the design tradeoffs.",
-   "back": "$$R = \\frac{V}{c_T}\\frac{L}{D}\\ln\\frac{W_i}{W_f}$$\nor: $$R = \\frac{a M}{c_T}\\frac{L}{D}\\ln\\frac{W_i}{W_f}$$\n\n• c_T = thrust-specific fuel consumption (TSFC) → lower is better\n• L/D = lift-to-drag ratio → maximize (high AR wings, clean aerodynamics)\n• W_i/W_f = fuel weight fraction → more fuel extends range (diminishing returns)\n\nMaximum jet range occurs at the speed that maximizes V·(L/D)."
-  },
-  {
-   "id": "fltm-tf-001",
-   "unit": "longitudinal",
-   "difficulty": "easy",
-   "kind": "tf",
-   "prompt": "The phugoid mode is typically lightly damped with a damping ratio around 0.05 to 0.1.",
-   "answer": true,
-   "explain": "TRUE. Phugoid damping comes primarily from aerodynamic drag: $$\\zeta_{phugoid} \\approx \\frac{1}{\\sqrt{2}}\\frac{C_D}{C_L} = \\frac{1}{\\sqrt{2}(L/D)}$$ At typical cruise L/D≈15–20: ζ≈0.035–0.05. Very lightly damped but very slow (T≈100s). Pilots naturally damp it with throttle. MIL-F-8785C requires ζ>0 (stable) for Level 1 handling."
-  },
-  {
-   "id": "fltm-tf-002",
-   "unit": "performance",
-   "difficulty": "medium",
-   "kind": "tf",
-   "prompt": "Maximum rate of climb for a jet aircraft occurs at the minimum drag speed VMD.",
-   "answer": false,
-   "explain": "FALSE. Rate of climb: $$ROC = \\frac{(T-D)V}{W}$$ Maximum ROC requires maximum excess POWER (T−D)·V, not minimum drag alone. For a jet aircraft (constant thrust with speed), maximum excess power occurs at approximately \\(V_{MD}\\cdot2^{1/4}\\approx 1.19V_{MD}\\) (above minimum drag speed). For propeller aircraft (constant power), maximum ROC occurs near minimum power speed ≈ 0.76 V_MD."
-  },
-  {
-   "id": "fltm-mt-001",
-   "unit": "stability_modes",
-   "difficulty": "medium",
-   "kind": "match",
-   "prompt": "Match each aircraft stability mode to its key characteristic:",
-   "pairs": [
-    [
-     "Phugoid",
-     "Slow (T≈100s) lightly-damped speed/altitude oscillation"
-    ],
-    [
-     "Short period",
-     "Fast (T≈1-5s) well-damped pitch/AoA oscillation"
-    ],
-    [
-     "Dutch roll",
-     "Oscillatory yaw-roll coupling; requires yaw damper"
-    ],
-    [
-     "Spiral mode",
-     "Slow non-oscillatory bank angle divergence"
-    ]
-   ],
-   "explain": "These modes come from linearized small-perturbation equations of motion. Longitudinal modes (phugoid + short period) decouple from lateral-directional modes (Dutch roll + spiral + roll subsidence) for symmetric flight. Flying quality specs (MIL-F-8785C) define acceptable ζ and ωn bounds for each mode."
-  }
+  {"id": "fltm-mc-001", "unit": "lateral", "difficulty": "medium", "kind": "mcq", "prompt": "The Dutch roll mode in aircraft dynamics is primarily characterized as:", "choices": ["A pure yaw oscillation at constant roll angle", "A slow exchange between kinetic and potential energy", "A coupled oscillation of yaw, roll, and sideslip", "A fast pitch/angle-of-attack oscillation"], "answer": 2, "explain": "Dutch roll is a lightly-damped oscillation coupling yaw ψ, roll φ, and sideslip β. Period typically 3–10 s. \\(\\zeta_{DR} < 0.08\\) is unacceptable (FAR 25). Yaw dampers increase ζ on swept-wing jets. The mode is most evident in swept-wing aircraft because sweep increases \\(C_{n\\beta}\\) relative to \\(C_{l\\beta}\\)."},
+  {"id": "fltm-mc-002", "unit": "longitudinal", "difficulty": "medium", "kind": "mcq", "prompt": "The phugoid mode of an aircraft is characterized by:", "choices": ["Fast, well-damped pitch oscillation", "Slow, lightly-damped speed/altitude oscillation at nearly constant angle of attack", "Coupled yaw and roll oscillation", "Lateral divergence in bank angle"], "answer": 1, "explain": "Phugoid (Lanchester): exchange between kinetic and potential energy; α≈const. Period: $$T_{phugoid} \\approx \\frac{\\pi V_0\\sqrt{2}}{g}$$ At 150 m/s: T≈100 s. \\(\\zeta_{phugoid}\\approx0.05\\mbox{-}0.1\\) — very lightly damped but very slow. Altitude varies ±hundreds of feet over several minutes."},
+  {"id": "fltm-mc-003", "unit": "longitudinal", "difficulty": "medium", "kind": "mcq", "prompt": "An aircraft has positive static longitudinal stability if, when disturbed to higher α, it generates a nose-down pitching moment. This corresponds to:", "choices": ["Cmα < 0", "Cmα > 0", "Cmq < 0", "CLα > 0"], "answer": 0, "explain": "Static longitudinal stability: $$C_{m_\\alpha} = \\frac{\\partial C_m}{\\partial\\alpha} < 0$$ A +α perturbation must generate negative (nose-down) ΔCm → aircraft returns to trim. Physically: \\(C_{m_\\alpha} \\propto (x_{cg}-x_{np})\\), so cg must be AHEAD of the neutral point. Static margin: \\(SM = x_{np}-x_{cg} > 0\\)."},
+  {"id": "fltm-mc-004", "unit": "longitudinal", "difficulty": "medium", "kind": "mcq", "prompt": "The short period mode of an aircraft involves:", "choices": ["Fast, well-damped oscillation in angle of attack and pitch rate at nearly constant airspeed", "Slow, lightly-damped speed and altitude oscillation", "Lateral divergence in bank angle", "Coupled yaw-roll oscillation"], "answer": 0, "explain": "Short period: α and q oscillate while V≈const. Period typically 1–5 s. Well-damped: \\(\\zeta_{sp}\\approx0.3\\mbox{-}1.5\\). This is the dominant handling quality mode — pilots are most sensitive to it. Flying qualities specs (MIL-F-8785C) define Level 1/2/3 handling based on \\(\\omega_{n,sp}\\) and \\(\\zeta_{sp}\\)."},
+  {"id": "fltm-fc-001", "unit": "longitudinal", "difficulty": "medium", "kind": "card", "front": "Define static longitudinal stability and state the condition on Cmα.", "back": "Static longitudinal stability: aircraft returns to trimmed angle of attack after a pitch disturbance without control input.\n\nStability condition: $$C_{m_\\alpha} = \\frac{\\partial C_m}{\\partial\\alpha} < 0$$\n\nPhysical requirement: cg must be AHEAD of the neutral point (np).\nStatic margin: $$SM = \\frac{x_{np}-x_{cg}}{\\bar{c}} > 0$$\n\nIf cg behind np (SM<0): statically unstable → needs active FBW (F-16, B-2, Eurofighter)."},
+  {"id": "fltm-fc-002", "unit": "stability_modes", "difficulty": "medium", "kind": "card", "front": "Name and briefly characterize the four main aircraft stability modes.", "back": "Longitudinal:\n1. Phugoid: T≈100s, lightly damped (ζ≈0.05-0.1), speed/altitude oscillation, α≈const\n2. Short period: T≈1-5s, well-damped (ζ≈0.3-1.5), angle-of-attack/pitch-rate oscillation\n\nLateral-directional:\n3. Dutch roll: oscillatory yaw-roll-sideslip, lightly damped, requires yaw damper\n4. Spiral mode: non-oscillatory, slow bank angle divergence or convergence\n\nPlus: roll subsidence — non-oscillatory rapid roll damping after lateral disturbance."},
+  {"id": "fltm-fc-003", "unit": "performance", "difficulty": "medium", "kind": "card", "front": "Write the Breguet range equation for a jet aircraft and explain the design tradeoffs.", "back": "$$R = \\frac{V}{c_T}\\frac{L}{D}\\ln\\frac{W_i}{W_f}$$\nor: $$R = \\frac{a M}{c_T}\\frac{L}{D}\\ln\\frac{W_i}{W_f}$$\n\n• c_T = thrust-specific fuel consumption (TSFC) → lower is better\n• L/D = lift-to-drag ratio → maximize (high AR wings, clean aerodynamics)\n• W_i/W_f = fuel weight fraction → more fuel extends range (diminishing returns)\n\nMaximum jet range occurs at the speed that maximizes V·(L/D)."},
+  {"id": "fltm-tf-001", "unit": "longitudinal", "difficulty": "easy", "kind": "tf", "prompt": "The phugoid mode is typically lightly damped with a damping ratio around 0.05 to 0.1.", "answer": true, "explain": "TRUE. Phugoid damping comes primarily from aerodynamic drag: $$\\zeta_{phugoid} \\approx \\frac{1}{\\sqrt{2}}\\frac{C_D}{C_L} = \\frac{1}{\\sqrt{2}(L/D)}$$ At typical cruise L/D≈15–20: ζ≈0.035–0.05. Very lightly damped but very slow (T≈100s). Pilots naturally damp it with throttle. MIL-F-8785C requires ζ>0 (stable) for Level 1 handling."},
+  {"id": "fltm-tf-002", "unit": "performance", "difficulty": "medium", "kind": "tf", "prompt": "Maximum rate of climb for a jet aircraft occurs at the minimum drag speed VMD.", "answer": false, "explain": "FALSE. Rate of climb: $$ROC = \\frac{(T-D)V}{W}$$ Maximum ROC requires maximum excess POWER (T−D)·V, not minimum drag alone. For a jet aircraft (constant thrust with speed), maximum excess power occurs at approximately \\(V_{MD}\\cdot2^{1/4}\\approx 1.19V_{MD}\\) (above minimum drag speed). For propeller aircraft (constant power), maximum ROC occurs near minimum power speed ≈ 0.76 V_MD."},
+  {"id": "fltm-mt-001", "unit": "stability_modes", "difficulty": "medium", "kind": "match", "prompt": "Match each aircraft stability mode to its key characteristic:", "pairs": [["Phugoid", "Slow (T≈100s) lightly-damped speed/altitude oscillation"], ["Short period", "Fast (T≈1-5s) well-damped pitch/AoA oscillation"], ["Dutch roll", "Oscillatory yaw-roll coupling; requires yaw damper"], ["Spiral mode", "Slow non-oscillatory bank angle divergence"]], "explain": "These modes come from linearized small-perturbation equations of motion. Longitudinal modes (phugoid + short period) decouple from lateral-directional modes (Dutch roll + spiral + roll subsidence) for symmetric flight. Flying quality specs (MIL-F-8785C) define acceptable ζ and ωn bounds for each mode."},
+  {"id": "fltm-mc-005", "unit": "longitudinal", "difficulty": "easy", "kind": "mcq", "prompt": "For static longitudinal stability, the center of gravity must be located:", "choices": ["Aft of the neutral point", "Forward of the neutral point", "Exactly at the tail aerodynamic center", "Anywhere, provided the tail is large"], "answer": 1, "explain": "Static margin = (x_np − x_cg)/c must be positive. Moving the CG aft shrinks it, making the aircraft more agile but less stable."},
+  {"id": "fltm-mc-006", "unit": "lateral", "difficulty": "medium", "kind": "mcq", "prompt": "What causes adverse yaw when an aircraft rolls using ailerons?", "choices": ["The rudder deflects automatically", "The rising wing (down-aileron) has more lift and so more induced drag, yawing the nose away from the turn", "Engine torque", "The vertical tail stalls"], "answer": 1, "explain": "The yawing moment opposes the turn. Pilots use coordinated rudder; designers use differential or Frise ailerons."}
  ]
 }

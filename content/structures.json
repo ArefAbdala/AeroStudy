@@ -4,172 +4,21 @@
  "icon": "🔧",
  "color": "#a78bfa",
  "items": [
-  {
-   "id": "strc-mc-001",
-   "unit": "stress",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "For a circular hole in an infinite plate under uniform uniaxial tension, the theoretical stress concentration factor Kt is:",
-   "choices": [
-    "1",
-    "3",
-    "2π",
-    "It depends on hole diameter"
-   ],
-   "answer": 1,
-   "explain": "Kirsch (1898): $$K_t = \\frac{\\sigma_{max}}{\\sigma_{nom}} = 3$$ Maximum stress at the hole edge, perpendicular to loading. This is a classic result used in preliminary fatigue analysis. For non-circular holes, \\(K_t\\) is obtained from Peterson's charts or FEA."
-  },
-  {
-   "id": "strc-mc-002",
-   "unit": "composites",
-   "difficulty": "medium",
-   "kind": "mcq",
-   "prompt": "CFRP is described as 'orthotropic,' meaning its mechanical properties:",
-   "choices": [
-    "Are the same in all directions",
-    "Differ in two perpendicular directions",
-    "Differ in three mutually perpendicular directions (fiber, transverse, through-thickness)",
-    "Are defined by only two elastic constants"
-   ],
-   "answer": 2,
-   "explain": "Orthotropic: 3 planes of symmetry, 9 independent elastic constants (\\(E_1,E_2,E_3,\\nu_{12},\\nu_{13},\\nu_{23},G_{12},G_{13},G_{23}\\)). Unidirectional CFRP: fiber direction \\(E_1\\approx140\\) GPa; transverse (resin-dominated) \\(E_2\\approx10\\) GPa. Proper ply angle selection is critical."
-  },
-  {
-   "id": "strc-mc-003",
-   "unit": "fatigue",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "Fatigue cracks in metallic aerospace structures most commonly initiate at:",
-   "choices": [
-    "The neutral axis of a beam in bending",
-    "Surface stress concentrations: holes, notches, corrosion pits",
-    "The centroid of the cross-section",
-    "Randomly throughout the volume"
-   ],
-   "answer": 1,
-   "explain": "Fatigue is surface-sensitive. Stress concentrations create \\(\\sigma_{local} = K_t\\cdot\\sigma_{nom}\\). Since life \\(\\propto 1/\\sigma^b\\) (\\(b\\approx3\\mbox{-}6\\)), even small \\(K_t\\) values dramatically reduce life. The neutral axis has zero stress — cracks never start there."
-  },
-  {
-   "id": "strc-mc-004",
-   "unit": "fatigue",
-   "difficulty": "medium",
-   "kind": "mcq",
-   "prompt": "The endurance limit Se on an S-N curve represents:",
-   "choices": [
-    "Stress at which 50% of specimens fail",
-    "UTS divided by a safety factor",
-    "Stress amplitude below which infinite fatigue life is theoretically possible",
-    "Stress at 10⁴ cycles"
-   ],
-   "answer": 2,
-   "explain": "For steels and some Ti alloys, the S-N curve becomes horizontal at \\(N\\approx10^6\\mbox{-}10^7\\) cycles. The corresponding stress amplitude is \\(S_e\\). Design rule: \\(\\sigma_a < S_e\\) → infinite life. IMPORTANT: aluminum alloys have NO true endurance limit — their S-N curve slopes continuously downward."
-  },
-  {
-   "id": "strc-mc-005",
-   "unit": "composites",
-   "difficulty": "hard",
-   "kind": "mcq",
-   "prompt": "In Classical Lamination Theory (CLT), the [B] coupling matrix is non-zero when:",
-   "choices": [
-    "The laminate contains 0° plies",
-    "The laminate is unsymmetric about its mid-plane",
-    "The laminate has more than 4 plies",
-    "The laminate is loaded in compression"
-   ],
-   "answer": 1,
-   "explain": "CLT constitutive relation: $$\\begin{pmatrix}N\\\\M\\end{pmatrix}=\\begin{bmatrix}A&B\\\\B&D\\end{bmatrix}\\begin{pmatrix}\\varepsilon^0\\\\\\kappa\\end{pmatrix}$$ [B]=coupling stiffness. For a symmetric laminate, each ply above the mid-plane has a matching ply below → [B]=[0]. Unsymmetric laminates ([B]≠[0]) twist or bend under in-plane loads."
-  },
-  {
-   "id": "strc-mc-006",
-   "unit": "fatigue",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "Miner's rule predicts fatigue failure when:",
-   "choices": [
-    "∑(nᵢ/Nᵢ) ≥ 1.0",
-    "Any single cycle ratio nᵢ/Nᵢ exceeds 0.5",
-    "Maximum stress exceeds yield in any cycle",
-    "∑(nᵢ·Nᵢ) ≥ N_max"
-   ],
-   "answer": 0,
-   "explain": "Miner's linear damage rule: $$D = \\sum_i \\frac{n_i}{N_i} \\geq 1 \\implies \\text{failure}$$ where \\(n_i\\) = applied cycles at stress level \\(i\\), \\(N_i\\) = cycles to failure from S-N curve. Limitation: assumes linear, sequence-independent damage. Conservative designs use \\(D_{crit} < 1\\) (e.g., 0.5–0.7)."
-  },
-  {
-   "id": "strc-fc-001",
-   "unit": "elasticity",
-   "difficulty": "easy",
-   "kind": "card",
-   "front": "State Hooke's law for a linear elastic isotropic material in 1D and 3D, and define Young's modulus E.",
-   "back": "1D: $$\\sigma = E\\varepsilon$$\n3D (isotropic): $$\\varepsilon_x = \\frac{1}{E}[\\sigma_x - \\nu(\\sigma_y+\\sigma_z)]$$\n\n• E = Young's modulus = slope of linear region of stress-strain curve\n• ν = Poisson's ratio ≈ 0.3 for metals\n• Steel: E≈207 GPa; Aluminum: E≈70 GPa; CFRP (0°): E≈140 GPa\n• Shear modulus (isotropic): \\(G = E/[2(1+\\nu)]\\)"
-  },
-  {
-   "id": "strc-fc-002",
-   "unit": "failure",
-   "difficulty": "medium",
-   "kind": "card",
-   "front": "State the von Mises yield criterion and explain when it predicts yielding.",
-   "back": "3D: $$\\sigma_{VM} = \\sqrt{\\frac{(\\sigma_1-\\sigma_2)^2+(\\sigma_2-\\sigma_3)^2+(\\sigma_3-\\sigma_1)^2}{2}} \\leq \\sigma_y$$\n2D: $$\\sigma_{VM} = \\sqrt{\\sigma_x^2 - \\sigma_x\\sigma_y + \\sigma_y^2 + 3\\tau_{xy}^2}$$\n\nYielding when: \\(\\sigma_{VM} = \\sigma_y\\)\n\nBased on distortion energy theory. More accurate than Tresca for ductile metals. Widely used in aerospace FEA margin-of-safety calculations."
-  },
-  {
-   "id": "strc-fc-003",
-   "unit": "stress",
-   "difficulty": "medium",
-   "kind": "card",
-   "front": "Define the stress concentration factor Kt and explain its role in fatigue design.",
-   "back": "$$K_t = \\frac{\\sigma_{max}}{\\sigma_{nom}}$$\n\nGeometric concentrators: circular hole (Kt=3), notches, fillets, threads.\n\nFatigue design:\n$$\\sigma_{local} = K_t \\cdot \\sigma_{nom}$$\nReducing Kt through larger fillets significantly extends life since life \\(\\propto \\sigma^{-b}\\), \\(b\\approx3\\mbox{-}6\\).\n\nFracture mechanics criterion: $$K_I = \\sigma\\sqrt{\\pi a}\\cdot Y \\leq K_{Ic}$$"
-  },
-  {
-   "id": "strc-tf-001",
-   "unit": "fatigue",
-   "difficulty": "easy",
-   "kind": "tf",
-   "prompt": "Fatigue cracks in metallic structures typically initiate at the neutral axis of a beam in bending.",
-   "answer": false,
-   "explain": "FALSE. The neutral axis has zero bending stress — the last place fatigue initiates. Cracks start at surface stress concentrations (holes, notches, corrosion pits) where \\(\\sigma_{local}=K_t\\cdot\\sigma_{nom}\\) is maximum. For a bending beam, the outer fibers combined with surface imperfections are the initiation sites."
-  },
-  {
-   "id": "strc-tf-002",
-   "unit": "materials",
-   "difficulty": "easy",
-   "kind": "tf",
-   "prompt": "7075-T6 aluminum has higher tensile strength than 2024-T3 aluminum.",
-   "answer": true,
-   "explain": "TRUE. 7075-T6: UTS≈572 MPa, Yield≈503 MPa. 2024-T3: UTS≈483 MPa, Yield≈345 MPa. However, 7075 is more susceptible to stress corrosion cracking. 2024 (or Alclad) is preferred for fuselage skins (damage tolerance); 7075 is used for spars and structural members in protected environments."
-  },
-  {
-   "id": "strc-tf-003",
-   "unit": "composites",
-   "difficulty": "medium",
-   "kind": "tf",
-   "prompt": "A [±45]s CFRP laminate has higher in-plane shear stiffness than a [0/90]s laminate of the same material.",
-   "answer": true,
-   "explain": "TRUE. ±45° plies are optimally oriented for in-plane shear — fiber directions align with principal stresses under shear loading: $$G_{xy}^{[\\pm45]} \\approx E_1/4$$ A [0/90] laminate relies on the matrix-dominated transverse stiffness \\(E_2\\) for shear, giving much lower \\(G_{xy}\\). Structural skins include [±45] plies specifically for shear stiffness."
-  },
-  {
-   "id": "strc-mt-001",
-   "unit": "failure",
-   "difficulty": "medium",
-   "kind": "match",
-   "prompt": "Match each structural failure mode to its defining characteristic:",
-   "pairs": [
-    [
-     "Fatigue",
-     "Progressive cracking under cyclic loading"
-    ],
-    [
-     "Creep",
-     "Time-dependent deformation at elevated temperature"
-    ],
-    [
-     "Buckling",
-     "Sudden lateral deflection under compressive load"
-    ],
-    [
-     "Fracture",
-     "Crack propagation when KI reaches KIc"
-    ]
-   ],
-   "explain": "Fracture toughness: $$K_I = \\sigma_f\\sqrt{\\pi a}\\cdot Y \\leq K_{Ic}$$ Core LEFM equation for damage tolerance design. Euler buckling: \\(P_{cr} = \\pi^2 EI/(KL)^2\\). Each failure mode requires a different design strategy and certification approach."
-  }
+  {"id": "strc-mc-001", "unit": "stress", "difficulty": "easy", "kind": "mcq", "prompt": "For a circular hole in an infinite plate under uniform uniaxial tension, the theoretical stress concentration factor Kt is:", "choices": ["1", "3", "2π", "It depends on hole diameter"], "answer": 1, "explain": "Kirsch (1898): $$K_t = \\frac{\\sigma_{max}}{\\sigma_{nom}} = 3$$ Maximum stress at the hole edge, perpendicular to loading. This is a classic result used in preliminary fatigue analysis. For non-circular holes, \\(K_t\\) is obtained from Peterson's charts or FEA."},
+  {"id": "strc-mc-002", "unit": "composites", "difficulty": "medium", "kind": "mcq", "prompt": "CFRP is described as 'orthotropic,' meaning its mechanical properties:", "choices": ["Are the same in all directions", "Differ in two perpendicular directions", "Differ in three mutually perpendicular directions (fiber, transverse, through-thickness)", "Are defined by only two elastic constants"], "answer": 2, "explain": "Orthotropic: 3 planes of symmetry, 9 independent elastic constants (\\(E_1,E_2,E_3,\\nu_{12},\\nu_{13},\\nu_{23},G_{12},G_{13},G_{23}\\)). Unidirectional CFRP: fiber direction \\(E_1\\approx140\\) GPa; transverse (resin-dominated) \\(E_2\\approx10\\) GPa. Proper ply angle selection is critical."},
+  {"id": "strc-mc-003", "unit": "fatigue", "difficulty": "easy", "kind": "mcq", "prompt": "Fatigue cracks in metallic aerospace structures most commonly initiate at:", "choices": ["The neutral axis of a beam in bending", "Surface stress concentrations: holes, notches, corrosion pits", "The centroid of the cross-section", "Randomly throughout the volume"], "answer": 1, "explain": "Fatigue is surface-sensitive. Stress concentrations create \\(\\sigma_{local} = K_t\\cdot\\sigma_{nom}\\). Since life \\(\\propto 1/\\sigma^b\\) (\\(b\\approx3\\mbox{-}6\\)), even small \\(K_t\\) values dramatically reduce life. The neutral axis has zero stress — cracks never start there."},
+  {"id": "strc-mc-004", "unit": "fatigue", "difficulty": "medium", "kind": "mcq", "prompt": "The endurance limit Se on an S-N curve represents:", "choices": ["Stress at which 50% of specimens fail", "UTS divided by a safety factor", "Stress amplitude below which infinite fatigue life is theoretically possible", "Stress at 10⁴ cycles"], "answer": 2, "explain": "For steels and some Ti alloys, the S-N curve becomes horizontal at \\(N\\approx10^6\\mbox{-}10^7\\) cycles. The corresponding stress amplitude is \\(S_e\\). Design rule: \\(\\sigma_a < S_e\\) → infinite life. IMPORTANT: aluminum alloys have NO true endurance limit — their S-N curve slopes continuously downward."},
+  {"id": "strc-mc-006", "unit": "fatigue", "difficulty": "easy", "kind": "mcq", "prompt": "Miner's rule predicts fatigue failure when:", "choices": ["∑(nᵢ/Nᵢ) ≥ 1.0", "Any single cycle ratio nᵢ/Nᵢ exceeds 0.5", "Maximum stress exceeds yield in any cycle", "∑(nᵢ·Nᵢ) ≥ N_max"], "answer": 0, "explain": "Miner's linear damage rule: $$D = \\sum_i \\frac{n_i}{N_i} \\geq 1 \\implies \\text{failure}$$ where \\(n_i\\) = applied cycles at stress level \\(i\\), \\(N_i\\) = cycles to failure from S-N curve. Limitation: assumes linear, sequence-independent damage. Conservative designs use \\(D_{crit} < 1\\) (e.g., 0.5–0.7)."},
+  {"id": "strc-fc-001", "unit": "elasticity", "difficulty": "easy", "kind": "card", "front": "State Hooke's law for a linear elastic isotropic material in 1D and 3D, and define Young's modulus E.", "back": "1D: $$\\sigma = E\\varepsilon$$\n3D (isotropic): $$\\varepsilon_x = \\frac{1}{E}[\\sigma_x - \\nu(\\sigma_y+\\sigma_z)]$$\n\n• E = Young's modulus = slope of linear region of stress-strain curve\n• ν = Poisson's ratio ≈ 0.3 for metals\n• Steel: E≈207 GPa; Aluminum: E≈70 GPa; CFRP (0°): E≈140 GPa\n• Shear modulus (isotropic): \\(G = E/[2(1+\\nu)]\\)"},
+  {"id": "strc-fc-002", "unit": "failure", "difficulty": "medium", "kind": "card", "front": "State the von Mises yield criterion and explain when it predicts yielding.", "back": "3D: $$\\sigma_{VM} = \\sqrt{\\frac{(\\sigma_1-\\sigma_2)^2+(\\sigma_2-\\sigma_3)^2+(\\sigma_3-\\sigma_1)^2}{2}} \\leq \\sigma_y$$\n2D: $$\\sigma_{VM} = \\sqrt{\\sigma_x^2 - \\sigma_x\\sigma_y + \\sigma_y^2 + 3\\tau_{xy}^2}$$\n\nYielding when: \\(\\sigma_{VM} = \\sigma_y\\)\n\nBased on distortion energy theory. More accurate than Tresca for ductile metals. Widely used in aerospace FEA margin-of-safety calculations."},
+  {"id": "strc-fc-003", "unit": "stress", "difficulty": "medium", "kind": "card", "front": "Define the stress concentration factor Kt and explain its role in fatigue design.", "back": "$$K_t = \\frac{\\sigma_{max}}{\\sigma_{nom}}$$\n\nGeometric concentrators: circular hole (Kt=3), notches, fillets, threads.\n\nFatigue design:\n$$\\sigma_{local} = K_t \\cdot \\sigma_{nom}$$\nReducing Kt through larger fillets significantly extends life since life \\(\\propto \\sigma^{-b}\\), \\(b\\approx3\\mbox{-}6\\).\n\nFracture mechanics criterion: $$K_I = \\sigma\\sqrt{\\pi a}\\cdot Y \\leq K_{Ic}$$"},
+  {"id": "strc-tf-001", "unit": "fatigue", "difficulty": "easy", "kind": "tf", "prompt": "Fatigue cracks in metallic structures typically initiate at the neutral axis of a beam in bending.", "answer": false, "explain": "FALSE. The neutral axis has zero bending stress — the last place fatigue initiates. Cracks start at surface stress concentrations (holes, notches, corrosion pits) where \\(\\sigma_{local}=K_t\\cdot\\sigma_{nom}\\) is maximum. For a bending beam, the outer fibers combined with surface imperfections are the initiation sites."},
+  {"id": "strc-tf-002", "unit": "materials", "difficulty": "easy", "kind": "tf", "prompt": "7075-T6 aluminum has higher tensile strength than 2024-T3 aluminum.", "answer": true, "explain": "TRUE. 7075-T6: UTS≈572 MPa, Yield≈503 MPa. 2024-T3: UTS≈483 MPa, Yield≈345 MPa. However, 7075 is more susceptible to stress corrosion cracking. 2024 (or Alclad) is preferred for fuselage skins (damage tolerance); 7075 is used for spars and structural members in protected environments."},
+  {"id": "strc-tf-003", "unit": "composites", "difficulty": "medium", "kind": "tf", "prompt": "A [±45]s CFRP laminate has higher in-plane shear stiffness than a [0/90]s laminate of the same material.", "answer": true, "explain": "TRUE. ±45° plies are optimally oriented for in-plane shear — fiber directions align with principal stresses under shear loading: $$G_{xy}^{[\\pm45]} \\approx E_1/4$$ A [0/90] laminate relies on the matrix-dominated transverse stiffness \\(E_2\\) for shear, giving much lower \\(G_{xy}\\). Structural skins include [±45] plies specifically for shear stiffness."},
+  {"id": "strc-mt-001", "unit": "failure", "difficulty": "medium", "kind": "match", "prompt": "Match each structural failure mode to its defining characteristic:", "pairs": [["Fatigue", "Progressive cracking under cyclic loading"], ["Creep", "Time-dependent deformation at elevated temperature"], ["Buckling", "Sudden lateral deflection under compressive load"], ["Fracture", "Crack propagation when KI reaches KIc"]], "explain": "Fracture toughness: $$K_I = \\sigma_f\\sqrt{\\pi a}\\cdot Y \\leq K_{Ic}$$ Core LEFM equation for damage tolerance design. Euler buckling: \\(P_{cr} = \\pi^2 EI/(KL)^2\\). Each failure mode requires a different design strategy and certification approach."},
+  {"id": "strc-num-001", "unit": "stress", "difficulty": "easy", "kind": "numeric", "prompt": "A 20 mm diameter steel rod carries a 50 kN axial tensile load. What is the axial stress?", "answer": 159.2, "tol": 0.01, "units": "MPa", "explain": "$$\\sigma=\\frac{F}{A}=\\frac{50{,}000}{\\pi(0.010)^2}\\approx1.59\\times10^8\\ \\text{Pa}=159\\ \\text{MPa}$$"},
+  {"id": "strc-mc-007", "unit": "fatigue", "difficulty": "easy", "kind": "mcq", "prompt": "Why are aircraft windows rounded rather than square (the lesson of the de Havilland Comet)?", "choices": ["Round windows are lighter", "Sharp corners create high stress concentrations that start fatigue cracks", "Round glass is cheaper to certify", "Round windows reduce cabin noise"], "answer": 1, "explain": "Square corners concentrate stress far above the nominal level. Under repeated pressurization cycles, cracks started at the corners of the Comet's windows and led to catastrophic failures in the 1950s. Large-radius openings greatly reduce Kt."},
+  {"id": "strc-mc-008", "unit": "failure", "difficulty": "medium", "kind": "mcq", "prompt": "A slender column of length L has Euler buckling load \\(P_{cr}=\\pi^2EI/(KL)^2\\). If the length is doubled, the critical load becomes:", "choices": ["Twice as large", "Unchanged", "One half", "One quarter"], "answer": 3, "explain": "\\(P_{cr}\\propto1/L^2\\), so doubling L cuts the buckling load to 1/4. Slenderness matters more than material strength for long compression members."},
+  {"id": "strc-tf-004", "unit": "stress", "difficulty": "medium", "kind": "tf", "prompt": "Aircraft structure must carry limit load without permanent deformation, and ultimate load (1.5 × limit) without failing.", "answer": true, "explain": "Under certification rules such as FAR/CS-25, the standard ultimate factor of safety is 1.5. It is much lower than in civil engineering because weight is so critical."}
  ]
 }

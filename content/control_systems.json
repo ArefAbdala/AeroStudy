@@ -4,172 +4,20 @@
  "icon": "🎛️",
  "color": "#fb7185",
  "items": [
-  {
-   "id": "ctrl-mc-001",
-   "unit": "PID",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "In a PID controller, which component is primarily responsible for eliminating steady-state error?",
-   "choices": [
-    "Proportional (P)",
-    "Integral (I)",
-    "Derivative (D)",
-    "All three equally"
-   ],
-   "answer": 1,
-   "explain": "The integral term $$C_I(s) = \\frac{K_i}{s}$$ includes a pure integrator (pole at origin). By the Final Value Theorem and internal model principle, an integrator in the loop forces zero steady-state error for step inputs. P only reduces (not eliminates) error; D has no effect on steady-state values."
-  },
-  {
-   "id": "ctrl-mc-002",
-   "unit": "stability",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "Phase margin is measured on the Bode plot at the:",
-   "choices": [
-    "Gain crossover frequency (where |G(jω)| = 0 dB)",
-    "Phase crossover frequency (where ∠G(jω) = −180°)",
-    "Natural frequency ωn",
-    "Bandwidth frequency (−3 dB)"
-   ],
-   "answer": 0,
-   "explain": "Phase margin: $$PM = 180° + \\angle G(j\\omega_{gc})$$ where \\(\\omega_{gc}\\) is the gain crossover (|G|=0 dB). PM>0° means the loop hasn't reached −180° phase at crossover — stable. Aerospace systems typically require PM≥30°–45°. Gain margin is measured at the phase crossover frequency."
-  },
-  {
-   "id": "ctrl-mc-003",
-   "unit": "compensators",
-   "difficulty": "medium",
-   "kind": "mcq",
-   "prompt": "A lead compensator C(s) = (s+z)/(s+p) with z < p is used primarily to:",
-   "choices": [
-    "Add positive phase lead near gain crossover, improving phase margin",
-    "Eliminate steady-state error by adding an integrator",
-    "Reduce steady-state error without affecting phase",
-    "Increase DC gain"
-   ],
-   "answer": 0,
-   "explain": "Lead compensator: $$C(s) = K_c\\frac{s+z}{s+p},\\ z<p$$ Maximum phase lead: $$\\phi_{max} = \\arcsin\\frac{p-z}{p+z}$$ occurs at \\(\\omega_{max}=\\sqrt{zp}\\). Placing \\(\\omega_{max}\\) at the new gain crossover increases PM, reduces overshoot, and improves stability margins."
-  },
-  {
-   "id": "ctrl-mc-004",
-   "unit": "compensators",
-   "difficulty": "medium",
-   "kind": "mcq",
-   "prompt": "A spacecraft attitude control system has plant G(s) = 1/s² (rigid body rotation). What compensator is most needed to stabilize it?",
-   "choices": [
-    "Integral compensator (adds another integrator)",
-    "Lead compensator (adds phase lead to overcome −180° from double integrator)",
-    "Lag compensator (increases DC gain)",
-    "No compensator needed — it is naturally stable"
-   ],
-   "answer": 1,
-   "explain": "Two integrators contribute −180° phase at ALL frequencies. With pure gain, loop phase = −180° everywhere — neutral stability at best. A lead compensator adds up to +90° phase lead near crossover, creating positive PM. Classic PD attitude controller: $$C(s) = K_p + K_d s = K_d\\left(s + \\frac{K_p}{K_d}\\right)$$"
-  },
-  {
-   "id": "ctrl-mc-005",
-   "unit": "dynamics",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "A second-order system ωn²/(s² + 2ζωns + ωn²) exhibits underdamped oscillatory behavior when:",
-   "choices": [
-    "ζ = 0",
-    "0 < ζ < 1",
-    "ζ = 1",
-    "ζ > 1"
-   ],
-   "answer": 1,
-   "explain": "Damping ratio ζ: ζ=0 → undamped (pure oscillation); 0<ζ<1 → underdamped (decaying oscillation with overshoot); ζ=1 → critically damped (fastest non-oscillatory); ζ>1 → overdamped. Percent overshoot: $$PO = 100\\exp\\left(-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}\\right)$$"
-  },
-  {
-   "id": "ctrl-mc-006",
-   "unit": "dynamics",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "A transfer function with a pole at the origin (1/s term) contributes what phase to the Bode plot?",
-   "choices": [
-    "0° at all frequencies",
-    "−90° at all frequencies",
-    "+90° at all frequencies",
-    "−180° at all frequencies"
-   ],
-   "answer": 1,
-   "explain": "Pole at s=0: $$G(j\\omega) = \\frac{1}{j\\omega} = \\frac{-j}{\\omega}$$ Phase = ∠(−j) = −90°, constant for all ω>0. Two poles at origin (1/s²) contribute −180°, which is why a double-integrator plant needs a lead compensator to achieve positive phase margin."
-  },
-  {
-   "id": "ctrl-fc-001",
-   "unit": "PID",
-   "difficulty": "easy",
-   "kind": "card",
-   "front": "Write the PID transfer function and describe the primary effect of each term.",
-   "back": "$$C(s) = K_p + \\frac{K_i}{s} + K_d s$$\n\n• Proportional (Kp): reduces rise time; causes steady-state error if used alone\n• Integral (Ki/s): eliminates steady-state error (adds −90° phase; risk of wind-up)\n• Derivative (Kd·s): reduces overshoot by anticipating errors; amplifies high-freq noise\n\nMnemonic: P = present error, I = accumulated past error, D = predicted future error"
-  },
-  {
-   "id": "ctrl-fc-002",
-   "unit": "stability",
-   "difficulty": "medium",
-   "kind": "card",
-   "front": "Define gain margin and phase margin. What values are considered adequate for aerospace systems?",
-   "back": "Phase margin: $$PM = 180° + \\angle G(j\\omega_{gc})$$ at gain crossover — how much more phase lag before instability.\n\nGain margin: $$GM = -20\\log|G(j\\omega_{pc})|\\text{ dB}$$ at phase crossover — how much more gain before instability.\n\nAerospace requirements:\n• PM ≥ 30°–45°\n• GM ≥ 6 dB\n• PM < 10° or GM < 2 dB is unacceptable"
-  },
-  {
-   "id": "ctrl-fc-003",
-   "unit": "dynamics",
-   "difficulty": "medium",
-   "kind": "card",
-   "front": "For G(s) = ωn²/(s²+2ζωns+ωn²), relate ζ and ωn to key time-domain specs.",
-   "back": "• Rise time: \\(t_r \\approx 1.8/\\omega_n\\)\n• Peak time: \\(t_p = \\pi/\\omega_d\\) where \\(\\omega_d = \\omega_n\\sqrt{1-\\zeta^2}\\)\n• Percent overshoot: $$PO = 100e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$$\n• Settling time (2%): \\(t_s \\approx 4/(\\zeta\\omega_n)\\)\n• Higher ωn → faster response; higher ζ → less overshoot\n• Typical flight control target: ζ≈0.5–0.7"
-  },
-  {
-   "id": "ctrl-tf-001",
-   "unit": "PID",
-   "difficulty": "easy",
-   "kind": "tf",
-   "prompt": "Adding integral action to a proportional controller eliminates steady-state error for a step input.",
-   "answer": true,
-   "explain": "TRUE. The integral term Ki/s adds a pole at the origin to the open-loop transfer function. By the internal model principle, this forces zero steady-state error for constant (step) references: $$e(\\infty) = \\lim_{s\\to0} \\frac{s}{1+G(s)C(s)} \\cdot \\frac{1}{s} = 0$$ when G(s)C(s) contains 1/s."
-  },
-  {
-   "id": "ctrl-tf-002",
-   "unit": "PID",
-   "difficulty": "easy",
-   "kind": "tf",
-   "prompt": "Derivative control in a PID controller amplifies high-frequency sensor noise.",
-   "answer": true,
-   "explain": "TRUE. The derivative transfer function \\(C_D(s) = K_d s\\) has magnitude that grows linearly with frequency. High-freq noise gets multiplied by \\(K_d\\cdot\\omega\\). Practical solution — filtered derivative: $$C_D(s) = \\frac{K_d s}{1+(K_d/N)s}$$ where N≈5–20 limits high-freq gain."
-  },
-  {
-   "id": "ctrl-tf-003",
-   "unit": "stability",
-   "difficulty": "easy",
-   "kind": "tf",
-   "prompt": "Increasing the closed-loop bandwidth of a control system generally results in a faster transient response.",
-   "answer": true,
-   "explain": "TRUE. Closed-loop bandwidth \\(\\omega_{BW}\\) = frequency where magnitude drops to −3 dB. Higher bandwidth → system responds to higher-frequency inputs. Rise time: \\(t_r \\approx 1.8/\\omega_{BW}\\). Tradeoff: higher bandwidth increases noise sensitivity and may excite flexible structural modes in aerospace vehicles."
-  },
-  {
-   "id": "ctrl-mt-001",
-   "unit": "PID",
-   "difficulty": "medium",
-   "kind": "match",
-   "prompt": "Match each PID component to its primary effect on closed-loop system response:",
-   "pairs": [
-    [
-     "Proportional (P)",
-     "Reduces rise time; leaves residual steady-state error"
-    ],
-    [
-     "Integral (I)",
-     "Eliminates steady-state error; can cause wind-up"
-    ],
-    [
-     "Derivative (D)",
-     "Reduces overshoot and settling time; amplifies noise"
-    ],
-    [
-     "Phase margin",
-     "Measured at gain crossover; ≥30° required for stability"
-    ]
-   ],
-   "explain": "PID tuning: Ziegler-Nichols uses ultimate gain \\(K_u\\) and period \\(T_u\\) at oscillation onset. Modern aerospace controllers use model-based design (loop-shaping, LQR/LQG, H-infinity) for more precise margin control."
-  }
+  {"id": "ctrl-mc-001", "unit": "PID", "difficulty": "easy", "kind": "mcq", "prompt": "In a PID controller, which component is primarily responsible for eliminating steady-state error?", "choices": ["Proportional (P)", "Integral (I)", "Derivative (D)", "All three equally"], "answer": 1, "explain": "The integral term $$C_I(s) = \\frac{K_i}{s}$$ includes a pure integrator (pole at origin). By the Final Value Theorem and internal model principle, an integrator in the loop forces zero steady-state error for step inputs. P only reduces (not eliminates) error; D has no effect on steady-state values."},
+  {"id": "ctrl-mc-002", "unit": "stability", "difficulty": "easy", "kind": "mcq", "prompt": "Phase margin is measured on the Bode plot at the:", "choices": ["Gain crossover frequency (where |G(jω)| = 0 dB)", "Phase crossover frequency (where ∠G(jω) = −180°)", "Natural frequency ωn", "Bandwidth frequency (−3 dB)"], "answer": 0, "explain": "Phase margin: $$PM = 180° + \\angle G(j\\omega_{gc})$$ where \\(\\omega_{gc}\\) is the gain crossover (|G|=0 dB). PM>0° means the loop hasn't reached −180° phase at crossover — stable. Aerospace systems typically require PM≥30°–45°. Gain margin is measured at the phase crossover frequency."},
+  {"id": "ctrl-mc-003", "unit": "compensators", "difficulty": "medium", "kind": "mcq", "prompt": "A lead compensator C(s) = (s+z)/(s+p) with z < p is used primarily to:", "choices": ["Add positive phase lead near gain crossover, improving phase margin", "Eliminate steady-state error by adding an integrator", "Reduce steady-state error without affecting phase", "Increase DC gain"], "answer": 0, "explain": "Lead compensator: $$C(s) = K_c\\frac{s+z}{s+p},\\ z<p$$ Maximum phase lead: $$\\phi_{max} = \\arcsin\\frac{p-z}{p+z}$$ occurs at \\(\\omega_{max}=\\sqrt{zp}\\). Placing \\(\\omega_{max}\\) at the new gain crossover increases PM, reduces overshoot, and improves stability margins."},
+  {"id": "ctrl-mc-004", "unit": "compensators", "difficulty": "medium", "kind": "mcq", "prompt": "A spacecraft attitude control system has plant G(s) = 1/s² (rigid body rotation). What compensator is most needed to stabilize it?", "choices": ["Integral compensator (adds another integrator)", "Lead compensator (adds phase lead to overcome −180° from double integrator)", "Lag compensator (increases DC gain)", "No compensator needed — it is naturally stable"], "answer": 1, "explain": "Two integrators contribute −180° phase at ALL frequencies. With pure gain, loop phase = −180° everywhere — neutral stability at best. A lead compensator adds up to +90° phase lead near crossover, creating positive PM. Classic PD attitude controller: $$C(s) = K_p + K_d s = K_d\\left(s + \\frac{K_p}{K_d}\\right)$$"},
+  {"id": "ctrl-mc-005", "unit": "dynamics", "difficulty": "easy", "kind": "mcq", "prompt": "A second-order system ωn²/(s² + 2ζωns + ωn²) exhibits underdamped oscillatory behavior when:", "choices": ["ζ = 0", "0 < ζ < 1", "ζ = 1", "ζ > 1"], "answer": 1, "explain": "Damping ratio ζ: ζ=0 → undamped (pure oscillation); 0<ζ<1 → underdamped (decaying oscillation with overshoot); ζ=1 → critically damped (fastest non-oscillatory); ζ>1 → overdamped. Percent overshoot: $$PO = 100\\exp\\left(-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}\\right)$$"},
+  {"id": "ctrl-mc-006", "unit": "dynamics", "difficulty": "easy", "kind": "mcq", "prompt": "A transfer function with a pole at the origin (1/s term) contributes what phase to the Bode plot?", "choices": ["0° at all frequencies", "−90° at all frequencies", "+90° at all frequencies", "−180° at all frequencies"], "answer": 1, "explain": "Pole at s=0: $$G(j\\omega) = \\frac{1}{j\\omega} = \\frac{-j}{\\omega}$$ Phase = ∠(−j) = −90°, constant for all ω>0. Two poles at origin (1/s²) contribute −180°, which is why a double-integrator plant needs a lead compensator to achieve positive phase margin."},
+  {"id": "ctrl-fc-001", "unit": "PID", "difficulty": "easy", "kind": "card", "front": "Write the PID transfer function and describe the primary effect of each term.", "back": "$$C(s) = K_p + \\frac{K_i}{s} + K_d s$$\n\n• Proportional (Kp): reduces rise time; causes steady-state error if used alone\n• Integral (Ki/s): eliminates steady-state error (adds −90° phase; risk of wind-up)\n• Derivative (Kd·s): reduces overshoot by anticipating errors; amplifies high-freq noise\n\nMnemonic: P = present error, I = accumulated past error, D = predicted future error"},
+  {"id": "ctrl-fc-002", "unit": "stability", "difficulty": "medium", "kind": "card", "front": "Define gain margin and phase margin. What values are considered adequate for aerospace systems?", "back": "Phase margin: $$PM = 180° + \\angle G(j\\omega_{gc})$$ at gain crossover — how much more phase lag before instability.\n\nGain margin: $$GM = -20\\log|G(j\\omega_{pc})|\\text{ dB}$$ at phase crossover — how much more gain before instability.\n\nAerospace requirements:\n• PM ≥ 30°–45°\n• GM ≥ 6 dB\n• PM < 10° or GM < 2 dB is unacceptable"},
+  {"id": "ctrl-fc-003", "unit": "dynamics", "difficulty": "medium", "kind": "card", "front": "For G(s) = ωn²/(s²+2ζωns+ωn²), relate ζ and ωn to key time-domain specs.", "back": "• Rise time: \\(t_r \\approx 1.8/\\omega_n\\)\n• Peak time: \\(t_p = \\pi/\\omega_d\\) where \\(\\omega_d = \\omega_n\\sqrt{1-\\zeta^2}\\)\n• Percent overshoot: $$PO = 100e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$$\n• Settling time (2%): \\(t_s \\approx 4/(\\zeta\\omega_n)\\)\n• Higher ωn → faster response; higher ζ → less overshoot\n• Typical flight control target: ζ≈0.5–0.7"},
+  {"id": "ctrl-tf-001", "unit": "PID", "difficulty": "easy", "kind": "tf", "prompt": "Adding integral action to a proportional controller eliminates steady-state error for a step input.", "answer": true, "explain": "TRUE. The integral term Ki/s adds a pole at the origin to the open-loop transfer function. By the internal model principle, this forces zero steady-state error for constant (step) references: $$e(\\infty) = \\lim_{s\\to0} \\frac{s}{1+G(s)C(s)} \\cdot \\frac{1}{s} = 0$$ when G(s)C(s) contains 1/s."},
+  {"id": "ctrl-tf-002", "unit": "PID", "difficulty": "easy", "kind": "tf", "prompt": "Derivative control in a PID controller amplifies high-frequency sensor noise.", "answer": true, "explain": "TRUE. The derivative transfer function \\(C_D(s) = K_d s\\) has magnitude that grows linearly with frequency. High-freq noise gets multiplied by \\(K_d\\cdot\\omega\\). Practical solution — filtered derivative: $$C_D(s) = \\frac{K_d s}{1+(K_d/N)s}$$ where N≈5–20 limits high-freq gain."},
+  {"id": "ctrl-tf-003", "unit": "stability", "difficulty": "easy", "kind": "tf", "prompt": "Increasing the closed-loop bandwidth of a control system generally results in a faster transient response.", "answer": true, "explain": "TRUE. Closed-loop bandwidth \\(\\omega_{BW}\\) = frequency where magnitude drops to −3 dB. Higher bandwidth → system responds to higher-frequency inputs. Rise time: \\(t_r \\approx 1.8/\\omega_{BW}\\). Tradeoff: higher bandwidth increases noise sensitivity and may excite flexible structural modes in aerospace vehicles."},
+  {"id": "ctrl-mt-001", "unit": "PID", "difficulty": "medium", "kind": "match", "prompt": "Match each PID component to its primary effect on closed-loop system response:", "pairs": [["Proportional (P)", "Reduces rise time; leaves residual steady-state error"], ["Integral (I)", "Eliminates steady-state error; can cause wind-up"], ["Derivative (D)", "Reduces overshoot and settling time; amplifies noise"], ["Phase margin", "Measured at gain crossover; ≥30° required for stability"]], "explain": "PID tuning: Ziegler-Nichols uses ultimate gain \\(K_u\\) and period \\(T_u\\) at oscillation onset. Modern aerospace controllers use model-based design (loop-shaping, LQR/LQG, H-infinity) for more precise margin control."},
+  {"id": "ctrl-mc-007", "unit": "stability", "difficulty": "easy", "kind": "mcq", "prompt": "A linear time-invariant closed-loop system is stable if all closed-loop poles:", "choices": ["Lie in the right half of the s-plane", "Lie in the left half of the s-plane", "Are real", "Lie at the origin"], "answer": 1, "explain": "LHP poles give decaying responses; any RHP pole gives growth; poles on the imaginary axis give marginal stability."},
+  {"id": "ctrl-num-001", "unit": "dynamics", "difficulty": "medium", "kind": "numeric", "prompt": "A second-order system has damping ratio ζ = 0.5. What is the percent overshoot for a step input?", "answer": 16.3, "tol": 0.03, "units": "%", "explain": "$$\\%OS=100\\,e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}=100\\,e^{-1.814}\\approx16.3\\%$$ A common design target is ζ ≈ 0.7 (about 5% overshoot)."}
  ]
 }

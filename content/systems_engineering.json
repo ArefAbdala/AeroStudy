@@ -4,133 +4,17 @@
  "icon": "📐",
  "color": "#e879f9",
  "items": [
-  {
-   "id": "sysn-mc-001",
-   "unit": "V_model",
-   "difficulty": "medium",
-   "kind": "mcq",
-   "prompt": "In the systems engineering V-model, System Integration Testing (SIT) verifies which earlier design phase?",
-   "choices": [
-    "Concept of Operations (ConOps)",
-    "System Requirements Review (SRR)",
-    "Preliminary Design Review (PDR) / System Architecture",
-    "Component detailed design"
-   ],
-   "answer": 2,
-   "explain": "V-model mapping: ConOps ↔ System Qualification Test; SRR ↔ System Acceptance Test; PDR (architecture) ↔ System Integration Testing; CDR (subsystem detail) ↔ Subsystem Integration Test; Component Design ↔ Unit Test. SIT verifies that subsystems work together as the architecture specified — checking interface requirements."
-  },
-  {
-   "id": "sysn-mc-002",
-   "unit": "TRL",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "According to NASA's Technology Readiness Level scale, TRL 6 is defined as:",
-   "choices": [
-    "Basic principles observed",
-    "System/subsystem prototype demonstrated in a relevant environment",
-    "Actual mission operations proven",
-    "Technology concept formulated"
-   ],
-   "answer": 1,
-   "explain": "TRL milestones: TRL 1=principles; TRL 3=proof of concept; TRL 4=lab validation; TRL 5=relevant env validation; TRL 6=system prototype in relevant environment; TRL 7=operational env prototype; TRL 8=system qualified; TRL 9=mission proven. TRL 6 is often the threshold for major program decisions (Phase C/D entry)."
-  },
-  {
-   "id": "sysn-mc-003",
-   "unit": "FMEA",
-   "difficulty": "easy",
-   "kind": "mcq",
-   "prompt": "In an FMEA, the Risk Priority Number (RPN) is calculated as:",
-   "choices": [
-    "Severity + Occurrence + Detectability",
-    "Severity × Occurrence × Detectability",
-    "Severity × Occurrence only",
-    "Failure rate × Consequence"
-   ],
-   "answer": 1,
-   "explain": "$$RPN = S \\times O \\times D$$ where each is rated 1–10. Severity (S): how bad if failure occurs; Occurrence (O): how often; Detectability (D): how difficult to detect before reaching customer. High RPN → highest priority for corrective action. FMEA is bottom-up inductive analysis."
-  },
-  {
-   "id": "sysn-mc-004",
-   "unit": "requirements",
-   "difficulty": "medium",
-   "kind": "mcq",
-   "prompt": "The key distinction between verification and validation in systems engineering is:",
-   "choices": [
-    "Verification = 'built it right' (vs requirements); Validation = 'built the right thing' (vs user needs)",
-    "Verification is for software; validation is for hardware",
-    "Verification happens before testing; validation happens after",
-    "They are synonymous in aerospace contexts"
-   ],
-   "answer": 0,
-   "explain": "Verification: does the system meet stated requirements? (Test, Analysis, Inspection, Demonstration). Validation: does it satisfy the user's operational need? A system can pass all verification tests yet fail validation if requirements were incomplete or incorrect — this is the 'requirements gap' problem."
-  },
-  {
-   "id": "sysn-fc-001",
-   "unit": "FMEA",
-   "difficulty": "easy",
-   "kind": "card",
-   "front": "What is FMEA/FMECA? Define the acronym, explain the process, and state the RPN formula.",
-   "back": "FMEA = Failure Modes and Effects Analysis\nBottom-up systematic method:\n1. List all components\n2. Identify failure modes (how each can fail)\n3. Determine effects on system\n4. Assess RPN = S × O × D (each 1-10)\n5. Prioritize corrective actions\n\nFMECA = FMEA + Criticality Analysis:\n$$C = \\beta \\cdot \\alpha \\cdot \\lambda \\cdot t$$\n• β = P(failure causes loss), α = fraction of failure rate from mode, λ = failure rate, t = time"
-  },
-  {
-   "id": "sysn-fc-002",
-   "unit": "V_model",
-   "difficulty": "medium",
-   "kind": "card",
-   "front": "Name the 5 left-side phases of the V-model and their right-side verification counterparts.",
-   "back": "Left side (design) → Right side (verification):\n1. ConOps → System Qualification Testing\n2. System Requirements (SRR) → System Acceptance Testing\n3. Preliminary Design (PDR) → System Integration Testing (SIT)\n4. Critical Design (CDR) → Subsystem Integration Testing\n5. Component/Unit Design → Unit Testing\n\nKey principle: each left-side phase defines test criteria that the right-side phase must demonstrate. Requirements flow down; test evidence flows up."
-  },
-  {
-   "id": "sysn-fc-003",
-   "unit": "requirements",
-   "difficulty": "medium",
-   "kind": "card",
-   "front": "What makes a good (well-formed) system requirement? Use the acronym SMART.",
-   "back": "SMART requirements:\n• Specific: unambiguous, testable — no 'shall strive to' or 'as much as possible'\n• Measurable: quantifiable criteria (e.g., 'shall maintain altitude within ±10 m')\n• Achievable: technically feasible within constraints\n• Relevant: traces to a higher-level need or ConOps\n• Traceable: uniquely numbered, linked up to needs and down to design\n\nAlso: each requirement states ONE thing; no gold-plating; requirements state WHAT, not HOW."
-  },
-  {
-   "id": "sysn-tf-001",
-   "unit": "requirements",
-   "difficulty": "medium",
-   "kind": "tf",
-   "prompt": "A system that fully satisfies all of its stated requirements is guaranteed to meet the customer's operational need.",
-   "answer": false,
-   "explain": "FALSE — the classic 'requirements gap' problem. Requirements can be: incomplete (missing scenarios), ambiguous (interpreted differently), incorrect (wrong threshold values), or inconsistent (conflicting). ConOps reviews, prototyping, and user involvement exist to narrow the gap. Validation tests against user needs; verification tests against requirements."
-  },
-  {
-   "id": "sysn-tf-002",
-   "unit": "FMEA",
-   "difficulty": "easy",
-   "kind": "tf",
-   "prompt": "FMEA is a bottom-up inductive analysis technique.",
-   "answer": true,
-   "explain": "TRUE. FMEA starts at the component level and asks: 'what can fail here, what are the effects on the system?' This bottom-up inductive approach differs from Fault Tree Analysis (FTA), which is a TOP-DOWN deductive approach starting with an undesired event and finding root causes. Both are complementary and required for complete safety analysis."
-  },
-  {
-   "id": "sysn-mt-001",
-   "unit": "verification",
-   "difficulty": "medium",
-   "kind": "match",
-   "prompt": "Match each verification method to its definition:",
-   "pairs": [
-    [
-     "Test",
-     "Physical execution with quantitative measurement of results"
-    ],
-    [
-     "Analysis",
-     "Mathematical, simulation, or model-based proof"
-    ],
-    [
-     "Inspection",
-     "Visual or dimensional examination of the product"
-    ],
-    [
-     "Demonstration",
-     "Functional operation showing performance without detailed measurement"
-    ]
-   ],
-   "explain": "Verification method selection: Test is most rigorous but expensive; Analysis verifies what cannot be tested (e.g., nuclear blast simulation); Inspection verifies as-built dimensions, materials, markings; Demonstration shows the system works. Requirements with quantitative thresholds must use Test or Analysis — Demonstration or Inspection cannot verify numerical bounds."
-  }
+  {"id": "sysn-mc-001", "unit": "V_model", "difficulty": "medium", "kind": "mcq", "prompt": "In the systems engineering V-model, System Integration Testing (SIT) verifies which earlier design phase?", "choices": ["Concept of Operations (ConOps)", "System Requirements Review (SRR)", "Preliminary Design Review (PDR) / System Architecture", "Component detailed design"], "answer": 2, "explain": "V-model mapping: ConOps ↔ System Qualification Test; SRR ↔ System Acceptance Test; PDR (architecture) ↔ System Integration Testing; CDR (subsystem detail) ↔ Subsystem Integration Test; Component Design ↔ Unit Test. SIT verifies that subsystems work together as the architecture specified — checking interface requirements."},
+  {"id": "sysn-mc-002", "unit": "TRL", "difficulty": "easy", "kind": "mcq", "prompt": "According to NASA's Technology Readiness Level scale, TRL 6 is defined as:", "choices": ["Basic principles observed", "System/subsystem prototype demonstrated in a relevant environment", "Actual mission operations proven", "Technology concept formulated"], "answer": 1, "explain": "TRL milestones: TRL 1=principles; TRL 3=proof of concept; TRL 4=lab validation; TRL 5=relevant env validation; TRL 6=system prototype in relevant environment; TRL 7=operational env prototype; TRL 8=system qualified; TRL 9=mission proven. TRL 6 is often the threshold for major program decisions (Phase C/D entry)."},
+  {"id": "sysn-mc-003", "unit": "FMEA", "difficulty": "easy", "kind": "mcq", "prompt": "In an FMEA, the Risk Priority Number (RPN) is calculated as:", "choices": ["Severity + Occurrence + Detectability", "Severity × Occurrence × Detectability", "Severity × Occurrence only", "Failure rate × Consequence"], "answer": 1, "explain": "$$RPN = S \\times O \\times D$$ where each is rated 1–10. Severity (S): how bad if failure occurs; Occurrence (O): how often; Detectability (D): how difficult to detect before reaching customer. High RPN → highest priority for corrective action. FMEA is bottom-up inductive analysis."},
+  {"id": "sysn-mc-004", "unit": "requirements", "difficulty": "medium", "kind": "mcq", "prompt": "The key distinction between verification and validation in systems engineering is:", "choices": ["Verification = 'built it right' (vs requirements); Validation = 'built the right thing' (vs user needs)", "Verification is for software; validation is for hardware", "Verification happens before testing; validation happens after", "They are synonymous in aerospace contexts"], "answer": 0, "explain": "Verification: does the system meet stated requirements? (Test, Analysis, Inspection, Demonstration). Validation: does it satisfy the user's operational need? A system can pass all verification tests yet fail validation if requirements were incomplete or incorrect — this is the 'requirements gap' problem."},
+  {"id": "sysn-fc-001", "unit": "FMEA", "difficulty": "easy", "kind": "card", "front": "What is FMEA/FMECA? Define the acronym, explain the process, and state the RPN formula.", "back": "FMEA = Failure Modes and Effects Analysis\nBottom-up systematic method:\n1. List all components\n2. Identify failure modes (how each can fail)\n3. Determine effects on system\n4. Assess RPN = S × O × D (each 1-10)\n5. Prioritize corrective actions\n\nFMECA = FMEA + Criticality Analysis:\n$$C = \\beta \\cdot \\alpha \\cdot \\lambda \\cdot t$$\n• β = P(failure causes loss), α = fraction of failure rate from mode, λ = failure rate, t = time"},
+  {"id": "sysn-fc-002", "unit": "V_model", "difficulty": "medium", "kind": "card", "front": "Name the 5 left-side phases of the V-model and their right-side verification counterparts.", "back": "Left side (design) → Right side (verification):\n1. ConOps → System Qualification Testing\n2. System Requirements (SRR) → System Acceptance Testing\n3. Preliminary Design (PDR) → System Integration Testing (SIT)\n4. Critical Design (CDR) → Subsystem Integration Testing\n5. Component/Unit Design → Unit Testing\n\nKey principle: each left-side phase defines test criteria that the right-side phase must demonstrate. Requirements flow down; test evidence flows up."},
+  {"id": "sysn-fc-003", "unit": "requirements", "difficulty": "medium", "kind": "card", "front": "What makes a good (well-formed) system requirement? Use the acronym SMART.", "back": "SMART requirements:\n• Specific: unambiguous, testable — no 'shall strive to' or 'as much as possible'\n• Measurable: quantifiable criteria (e.g., 'shall maintain altitude within ±10 m')\n• Achievable: technically feasible within constraints\n• Relevant: traces to a higher-level need or ConOps\n• Traceable: uniquely numbered, linked up to needs and down to design\n\nAlso: each requirement states ONE thing; no gold-plating; requirements state WHAT, not HOW."},
+  {"id": "sysn-tf-001", "unit": "requirements", "difficulty": "medium", "kind": "tf", "prompt": "A system that fully satisfies all of its stated requirements is guaranteed to meet the customer's operational need.", "answer": false, "explain": "FALSE — the classic 'requirements gap' problem. Requirements can be: incomplete (missing scenarios), ambiguous (interpreted differently), incorrect (wrong threshold values), or inconsistent (conflicting). ConOps reviews, prototyping, and user involvement exist to narrow the gap. Validation tests against user needs; verification tests against requirements."},
+  {"id": "sysn-tf-002", "unit": "FMEA", "difficulty": "easy", "kind": "tf", "prompt": "FMEA is a bottom-up inductive analysis technique.", "answer": true, "explain": "TRUE. FMEA starts at the component level and asks: 'what can fail here, what are the effects on the system?' This bottom-up inductive approach differs from Fault Tree Analysis (FTA), which is a TOP-DOWN deductive approach starting with an undesired event and finding root causes. Both are complementary and required for complete safety analysis."},
+  {"id": "sysn-mt-001", "unit": "verification", "difficulty": "medium", "kind": "match", "prompt": "Match each verification method to its definition:", "pairs": [["Test", "Physical execution with quantitative measurement of results"], ["Analysis", "Mathematical, simulation, or model-based proof"], ["Inspection", "Visual or dimensional examination of the product"], ["Demonstration", "Functional operation showing performance without detailed measurement"]], "explain": "Verification method selection: Test is most rigorous but expensive; Analysis verifies what cannot be tested (e.g., nuclear blast simulation); Inspection verifies as-built dimensions, materials, markings; Demonstration shows the system works. Requirements with quantitative thresholds must use Test or Analysis — Demonstration or Inspection cannot verify numerical bounds."},
+  {"id": "sysn-mc-005", "unit": "requirements", "difficulty": "easy", "kind": "mcq", "prompt": "What is a trade study in systems engineering?", "choices": ["A review of supplier contracts", "A structured comparison of design alternatives against weighted criteria such as mass, cost, risk and performance", "A test of the final product", "A schedule analysis"], "answer": 1, "explain": "Trade studies document why one architecture or component was chosen, so the decision is traceable and can be revisited if requirements change."},
+  {"id": "sysn-mc-006", "unit": "requirements", "difficulty": "medium", "kind": "mcq", "prompt": "Requirements traceability is mainly used to:", "choices": ["Estimate the schedule", "Link each requirement to its parent need, design elements and verification, so nothing is missed", "Assign budget to subsystems", "Replace testing"], "answer": 1, "explain": "A traceability matrix shows top-down (why does this exist?) and bottom-up (is every requirement verified?) coverage; a core tool for PDR/CDR."}
  ]
 }
