@@ -40,7 +40,7 @@ function DeckRow({ id, name, cards }: { id: string; name: string; cards: DeckCar
   const s = useStore();
   const due = cards.filter(c => isDue(s.srs[srsKey(id, c)])).length;
   const fresh = cards.filter(c => !s.srs[srsKey(id, c)]).length;
-  return <a class="card row" href={`#/deck/${id}`}><div><b>{name}</b><div class="dim small">{cards.length} cards · {due} due · {fresh} new</div></div><span aria-hidden>›</span></a>;
+  return <a class="card row" href={`#/deck/${id}`}><div><b>{name}</b><div class="dim small">{cards.length} {cards.length === 1 ? "card" : "cards"} · {due} due · {fresh} new</div></div><span aria-hidden>›</span></a>;
 }
 
 export function DeckScreen({ id, study }: { id: string; study: boolean }) {

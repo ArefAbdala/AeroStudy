@@ -1,5 +1,5 @@
 {
- "id": "aerodynamics", "name": "Aerodynamics", "icon": "🪶", "color": "#38bdf8",
+ "id": "aerodynamics", "name": "Aerodynamics", "icon": "🌀", "color": "#38bdf8",
  "items": [
   {"id":"aero-mc-001","unit":"basics","difficulty":"easy","kind":"mcq","prompt":"The lift coefficient of a wing is defined as:","choices":["\\(C_L = L / (q_\\infty S)\\)","\\(C_L = L / (\\rho V S)\\)","\\(C_L = L / W\\)","\\(C_L = qS / L\\)"],"answer":0,"explain":"$$C_L=\\frac{L}{q_\\infty S},\\qquad q_\\infty=\\tfrac12\\rho_\\infty V_\\infty^2$$ It non-dimensionalises lift by dynamic pressure and reference (planform) area, so results from different sizes and speeds can be compared."},
   {"id":"aero-num-001","unit":"basics","difficulty":"easy","kind":"numeric","prompt":"Find the dynamic pressure at \\(V=100\\) m/s in air with \\(\\rho=1.225\\) kg/m³.","answer":6125,"tol":0.01,"units":"Pa","explain":"$$q=\\tfrac12\\rho V^2=\\tfrac12(1.225)(100)^2=6125\\ \\text{Pa}$$"},
