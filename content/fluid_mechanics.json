@@ -1,0 +1,175 @@
+{
+ "id": "fluid_mechanics",
+ "name": "Fluid Mechanics",
+ "icon": "ðŸ’§",
+ "color": "#60a5fa",
+ "items": [
+  {
+   "id": "flmd-mc-001",
+   "unit": "fundamentals",
+   "difficulty": "easy",
+   "kind": "mcq",
+   "prompt": "Bernoulli's equation for incompressible, inviscid, steady flow states that along a streamline, as velocity increases:",
+   "choices": [
+    "Static pressure increases",
+    "Static pressure decreases",
+    "Total pressure increases",
+    "Density increases"
+   ],
+   "answer": 1,
+   "explain": "$$P + \\frac{1}{2}\\rho V^2 = p_t = \\text{const}$$ Total pressure \\(p_t\\) is conserved (inviscid, incompressible, steady, along a streamline). As \\(V\\uparrow\\), dynamic pressure \\(\\frac{1}{2}\\rho V^2 \\uparrow\\), so static pressure \\(P\\downarrow\\) to maintain constant total pressure."
+  },
+  {
+   "id": "flmd-mc-002",
+   "unit": "continuity",
+   "difficulty": "easy",
+   "kind": "mcq",
+   "prompt": "For steady, incompressible flow through a converging duct, as the cross-sectional area decreases by half:",
+   "choices": [
+    "Velocity doubles",
+    "Velocity halves",
+    "Mass flow rate halves",
+    "Pressure doubles"
+   ],
+   "answer": 0,
+   "explain": "Continuity for incompressible flow: $$A_1 V_1 = A_2 V_2 = \\dot{Q} = \\text{const}$$ If \\(A_2 = A_1/2\\), then \\(V_2 = 2V_1\\). Mass flow rate \\(\\dot{m} = \\rho A V\\) is always conserved (ρ=const for incompressible). The velocity doubles — this is why a nozzle accelerates flow."
+  },
+  {
+   "id": "flmd-mc-003",
+   "unit": "boundary_layer",
+   "difficulty": "medium",
+   "kind": "mcq",
+   "prompt": "On a smooth flat plate with low freestream turbulence, boundary layer transition begins near a local Reynolds number of approximately:",
+   "choices": [
+    "1×10³",
+    "5×10⁴",
+    "5×10⁵",
+    "5×10⁷"
+   ],
+   "answer": 2,
+   "explain": "$$Re_{x,cr} = \\frac{\\rho V x}{\\mu} \\approx 5\\times10^5$$ Below this, inertial forces are insufficient to sustain turbulence — flow is laminar. Surface roughness, freestream turbulence, or pressure gradient lower this value. The transition zone (3×10⁵ to 3×10⁶) depends heavily on conditions."
+  },
+  {
+   "id": "flmd-mc-004",
+   "unit": "pipe_flow",
+   "difficulty": "medium",
+   "kind": "mcq",
+   "prompt": "For fully developed laminar (Hagen-Poiseuille) flow in a circular pipe, the Darcy friction factor is:",
+   "choices": [
+    "f = 0.316 Re⁻⁰·²⁵ (Blasius)",
+    "f = 64/Re",
+    "f = 0.02 (constant)",
+    "f = Re/64"
+   ],
+   "answer": 1,
+   "explain": "Hagen-Poiseuille laminar pipe flow (Re < 2300): $$f = \\frac{64}{Re}$$ Head loss: $$h_f = f\\frac{L}{D}\\frac{V^2}{2g}$$ (Darcy-Weisbach). Laminar regime: parabolic velocity profile, \\(V_{max} = 2\\bar{V}\\). For turbulent flow (Re > 4000), Moody chart or Colebrook equation gives \\(f\\)."
+  },
+  {
+   "id": "flmd-mc-005",
+   "unit": "fundamentals",
+   "difficulty": "easy",
+   "kind": "mcq",
+   "prompt": "A Pitot tube pointed directly into the flow measures:",
+   "choices": [
+    "Static pressure only",
+    "Dynamic pressure only",
+    "Total (stagnation) pressure",
+    "Velocity directly"
+   ],
+   "answer": 2,
+   "explain": "The Pitot tube decelerates the flow to rest isentropically at the tip, converting all kinetic energy to pressure energy: $$p_t = p + \\frac{1}{2}\\rho V^2$$ A Pitot-static system subtracts static pressure to give dynamic pressure \\(q=\\frac{1}{2}\\rho V^2\\), from which airspeed is computed: \\(V=\\sqrt{2q/\\rho}\\)."
+  },
+  {
+   "id": "flmd-mc-006",
+   "unit": "viscosity",
+   "difficulty": "medium",
+   "kind": "mcq",
+   "prompt": "The kinematic viscosity ν is defined as:",
+   "choices": [
+    "ν = μ × ρ",
+    "ν = μ / ρ",
+    "ν = ρ / μ",
+    "ν = μ / (ρ g)"
+   ],
+   "answer": 1,
+   "explain": "$$\\nu = \\frac{\\mu}{\\rho} \\quad [\\text{m}^2/\\text{s}]$$ \\(\\mu\\) = dynamic viscosity [Pa·s]; \\(\\nu\\) = kinematic viscosity [m²/s]. Standard air at 15°C: \\(\\mu=1.789\\times10^{-5}\\) Pa·s, \\(\\rho=1.225\\) kg/m³, so \\(\\nu=1.46\\times10^{-5}\\) m²/s. Kinematic viscosity appears directly in the Reynolds number: \\(Re=VL/\\nu\\)."
+  },
+  {
+   "id": "flmd-fc-001",
+   "unit": "fundamentals",
+   "difficulty": "easy",
+   "kind": "card",
+   "front": "State the three integral conservation equations for a control volume in steady incompressible flow.",
+   "back": "1. Mass (continuity): $$\\oint_{CS} \\rho (\\mathbf{V}\\cdot\\hat{n})\\,dA = 0 \\quad\\Rightarrow\\quad A_1V_1 = A_2V_2$$\n\n2. Momentum (Newton's 2nd): $$\\sum \\mathbf{F} = \\oint_{CS} \\rho \\mathbf{V}(\\mathbf{V}\\cdot\\hat{n})\\,dA$$\n\n3. Energy (Bernoulli extended): $$\\frac{p_1}{\\rho g}+\\frac{V_1^2}{2g}+z_1 = \\frac{p_2}{\\rho g}+\\frac{V_2^2}{2g}+z_2 + h_L$$\n\nThese underpin all duct, pipe, and nozzle analyses."
+  },
+  {
+   "id": "flmd-fc-002",
+   "unit": "boundary_layer",
+   "difficulty": "medium",
+   "kind": "card",
+   "front": "Compare laminar and turbulent boundary layers: velocity profile, skin friction, and separation resistance.",
+   "back": "Laminar BL:\n• Velocity: smooth, low-momentum near-wall region\n• Skin friction: lower $$c_f = \\frac{0.664}{\\sqrt{Re_x}}$$\n• Separation resistance: poor — separates at mild adverse pressure gradient\n\nTurbulent BL:\n• Velocity: fuller profile (more momentum near wall)\n• Skin friction: higher $$c_f \\approx \\frac{0.074}{Re_x^{1/5}}$$\n• Separation resistance: much better — stays attached further\n\nGolf ball dimples trip flow turbulent to delay separation and reduce form drag."
+  },
+  {
+   "id": "flmd-fc-003",
+   "unit": "fundamentals",
+   "difficulty": "medium",
+   "kind": "card",
+   "front": "Write the incompressible Navier-Stokes momentum equation and identify each term's physical meaning.",
+   "back": "$$\\rho\\underbrace{\\left(\\frac{\\partial\\mathbf{V}}{\\partial t}+(\\mathbf{V}\\cdot\\nabla)\\mathbf{V}\\right)}_{\\text{inertia}} = \\underbrace{-\\nabla p}_{\\text{pressure}}+\\underbrace{\\mu\\nabla^2\\mathbf{V}}_{\\text{viscous}}+\\underbrace{\\rho\\mathbf{g}}_{\\text{body}}$$\n\nTerms:\n• Inertia: local acceleration + convective acceleration\n• Pressure gradient: net pressure force per unit volume\n• Viscous: diffusion of momentum by molecular friction\n• Body force: gravity (or electromagnetic, etc.)\n\nSimplified limits: inviscid → Euler eq; steady, inviscid → Bernoulli."
+  },
+  {
+   "id": "flmd-tf-001",
+   "unit": "boundary_layer",
+   "difficulty": "easy",
+   "kind": "tf",
+   "prompt": "A turbulent boundary layer is more resistant to flow separation than a laminar boundary layer under an adverse pressure gradient.",
+   "answer": true,
+   "explain": "TRUE. The turbulent BL has a fuller velocity profile — more momentum is mixed from the outer flow toward the wall by turbulent eddies. This extra near-wall momentum allows the flow to push further against an adverse (rising) pressure gradient before separating. This is why dimples on a golf ball and vortex generators on wings are used to trip the boundary layer turbulent."
+  },
+  {
+   "id": "flmd-tf-002",
+   "unit": "pipe_flow",
+   "difficulty": "medium",
+   "kind": "tf",
+   "prompt": "For fully developed laminar flow in a circular pipe, the centerline velocity is exactly twice the mean (bulk) velocity.",
+   "answer": true,
+   "explain": "TRUE. Hagen-Poiseuille parabolic profile: $$u(r) = V_{max}\\left(1-\\frac{r^2}{R^2}\\right)$$ Integrating over the cross-section: $$\\bar{V} = \\frac{1}{A}\\int_0^R u(r)\\,2\\pi r\\,dr = \\frac{V_{max}}{2}$$ so \\(V_{max} = 2\\bar{V}\\). This is a standard result. For turbulent flow the profile is much flatter and \\(V_{max}\\approx 1.1\\mbox{-}1.3\\,\\bar{V}\\)."
+  },
+  {
+   "id": "flmd-tf-003",
+   "unit": "fundamentals",
+   "difficulty": "medium",
+   "kind": "tf",
+   "prompt": "For a viscous flow, total (stagnation) pressure is always conserved between any two points.",
+   "answer": false,
+   "explain": "FALSE. Viscous losses (friction) dissipate mechanical energy as heat — total pressure always decreases in a viscous flow: $$p_{t,2} < p_{t,1}$$ Total pressure is conserved only for inviscid (frictionless) flows described by Bernoulli's equation. In real pipe flows, the Darcy-Weisbach head loss \\(h_f = f(L/D)(V^2/2g)\\) quantifies this total pressure drop."
+  },
+  {
+   "id": "flmd-mt-001",
+   "unit": "dimensionless",
+   "difficulty": "medium",
+   "kind": "match",
+   "prompt": "Match each dimensionless number to the physical ratio it represents:",
+   "pairs": [
+    [
+     "Reynolds number Re",
+     "Inertial forces / Viscous forces"
+    ],
+    [
+     "Mach number M",
+     "Flow speed / Speed of sound"
+    ],
+    [
+     "Froude number Fr",
+     "Inertial forces / Gravitational forces"
+    ],
+    [
+     "Strouhal number St",
+     "Oscillation frequency × length / flow speed"
+    ]
+   ],
+   "explain": "$$Re=\\frac{\\rho VL}{\\mu},\\quad M=\\frac{V}{a},\\quad Fr=\\frac{V}{\\sqrt{gL}},\\quad St=\\frac{fL}{V}$$ Re governs viscous vs inertial dominance; M governs compressibility; Fr governs free-surface flows; St characterizes vortex shedding (Kármán vortex street). Aerospace relevance: Re and M are the two dominant similarity parameters for most aero problems."
+  }
+ ]
+}

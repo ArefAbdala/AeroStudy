@@ -1,0 +1,175 @@
+{
+ "id": "propulsion",
+ "name": "Propulsion",
+ "icon": "ðŸš€",
+ "color": "#f97316",
+ "items": [
+  {
+   "id": "prop-mc-001",
+   "unit": "nozzles",
+   "difficulty": "easy",
+   "kind": "mcq",
+   "prompt": "At the throat of a converging-diverging (de Laval) nozzle at design condition, the Mach number is:",
+   "choices": [
+    "0 (stagnant)",
+    "0.5",
+    "Exactly 1 (sonic)",
+    "Greater than 1 (supersonic)"
+   ],
+   "answer": 2,
+   "explain": "The throat is the minimum area. For flow to accelerate from subsonic to supersonic, it must pass through M=1 at the throat. Area-Mach relation: $$\\frac{dA}{A} = \\frac{dV}{V}(M^2-1)$$ At M=1, \\(dA=0\\) (area extremum). Once past the throat supersonically, increasing area → increasing Mach."
+  },
+  {
+   "id": "prop-mc-002",
+   "unit": "cycles",
+   "difficulty": "medium",
+   "kind": "mcq",
+   "prompt": "In a staged combustion rocket engine cycle, compared to a gas-generator cycle:",
+   "choices": [
+    "Turbine exhaust is dumped overboard",
+    "Pre-burned propellant drives turbopumps then enters the main chamber — no exhaust wasted",
+    "Propellant is pressurized by inert gas only",
+    "There are no turbopumps"
+   ],
+   "answer": 1,
+   "explain": "Gas-generator: turbine exhaust (~100 bar) dumped overboard — parasitic loss. Staged combustion: pre-burner exhaust enters main chamber — no propellant wasted. This enables higher chamber pressures: \\(I_{sp} \\propto \\sqrt{T_c/M_w}\\). SpaceX Raptor: ~300 bar (staged) vs Merlin: ~100 bar (gas-gen)."
+  },
+  {
+   "id": "prop-mc-003",
+   "unit": "propellants",
+   "difficulty": "easy",
+   "kind": "mcq",
+   "prompt": "LOX/LH2 achieves higher specific impulse than LOX/RP-1 primarily because:",
+   "choices": [
+    "Hydrogen combustion temperature is much higher",
+    "Hydrogen has much lower molecular weight, increasing exhaust velocity",
+    "LH2 is denser, allowing higher mass flow",
+    "LOX/LH2 has higher mixture ratio"
+   ],
+   "answer": 1,
+   "explain": "Exhaust velocity: $$v_e \\propto \\sqrt{\\frac{T_c}{M_w}}$$ Hydrogen combustion products have \\(M_w\\approx10\\) vs RP-1 products \\(M_w\\approx23\\). LOX/LH2: \\(I_{sp}\\approx450\\) s vac; LOX/RP-1: \\(I_{sp}\\approx350\\) s vac. The \\(\\sqrt{T_c/M_w}\\) advantage of hydrogen outweighs its lower T_c."
+  },
+  {
+   "id": "prop-mc-004",
+   "unit": "airbreathing",
+   "difficulty": "medium",
+   "kind": "mcq",
+   "prompt": "A high bypass ratio turbofan achieves better propulsive efficiency than a low-BPR engine by:",
+   "choices": [
+    "Accelerating more air to lower velocity — less kinetic energy wasted in exhaust",
+    "Operating at higher turbine inlet temperature",
+    "Eliminating the fan stage",
+    "Using afterburners"
+   ],
+   "answer": 0,
+   "explain": "Propulsive efficiency: $$\\eta_p = \\frac{2}{1+V_e/V_0}$$ For fixed thrust, ejecting more mass at lower ΔV reduces wasted exhaust kinetic energy. Modern BPR: CFM LEAP≈11, GE9X≈10. High BPR → \\(\\eta_p>70\\%\\) vs ~30% for a turbojet."
+  },
+  {
+   "id": "prop-mc-005",
+   "unit": "rocket_equation",
+   "difficulty": "medium",
+   "kind": "mcq",
+   "prompt": "The Tsiolkovsky rocket equation shows the most critical parameter to maximize for high delta-V is:",
+   "choices": [
+    "Engine thrust level",
+    "Propellant mass fraction (mass ratio m₀/mf)",
+    "Engine nozzle length",
+    "Propellant temperature"
+   ],
+   "answer": 1,
+   "explain": "$$\\Delta v = I_{sp} g_0 \\ln\\left(\\frac{m_0}{m_f}\\right)$$ ΔV scales as the LOGARITHM of mass ratio — the 'tyranny of the rocket equation.' To reach orbital ΔV (~9.4 km/s) with \\(I_{sp}=350\\) s: \\(m_0/m_f = e^{2.74}\\approx15.5\\), meaning 93.5% of initial mass must be propellant."
+  },
+  {
+   "id": "prop-mc-006",
+   "unit": "nozzles",
+   "difficulty": "medium",
+   "kind": "mcq",
+   "prompt": "A rocket nozzle is overexpanded when:",
+   "choices": [
+    "Exit pressure pe < ambient pressure pa",
+    "Exit pressure pe > ambient pressure pa",
+    "Throat Mach number > 1",
+    "Chamber pressure is below design value"
+   ],
+   "answer": 0,
+   "explain": "Nozzle regimes: pe>pa: underexpanded; pe=pa: perfectly expanded (maximum thrust); pe<pa: overexpanded — ambient pushes back on exhaust, reducing net thrust. Overexpansion can cause shock diamonds, flow separation, and destructive side loads. First-stage nozzles are designed near sea-level conditions; upper stages use large expansion ratios for vacuum."
+  },
+  {
+   "id": "prop-fc-001",
+   "unit": "rocket_equation",
+   "difficulty": "easy",
+   "kind": "card",
+   "front": "Write the Tsiolkovsky rocket equation and explain each term physically.",
+   "back": "$$\\Delta v = I_{sp} g_0 \\ln\\left(\\frac{m_0}{m_f}\\right) = v_e \\ln\\left(\\frac{m_0}{m_f}\\right)$$\n\n• Δv = achievable velocity change (m/s)\n• I_sp = specific impulse (s) — propellant efficiency\n• g₀ = 9.81 m/s² (standard gravity)\n• v_e = I_sp·g₀ = effective exhaust velocity (m/s)\n• m₀ = initial (wet) mass; m_f = final (dry) mass\n\nThe logarithm is the 'tyranny of the rocket equation': doubling mass ratio only adds one extra v_e."
+  },
+  {
+   "id": "prop-fc-002",
+   "unit": "nozzles",
+   "difficulty": "medium",
+   "kind": "card",
+   "front": "Write the complete rocket thrust equation and explain the momentum and pressure thrust terms.",
+   "back": "$$F = \\dot{m} v_e + (p_e - p_a) A_e$$\n\n• \\(\\dot{m} v_e\\) = momentum thrust (dominant term)\n• \\((p_e - p_a) A_e\\) = pressure thrust (zero when perfectly expanded)\n• p_e = exit pressure; p_a = ambient; A_e = exit area\n\nVacuum thrust (p_a=0) > sea-level thrust. SpaceX Merlin 1D: SL=845 kN, Vac=934 kN.\n\nThrust coefficient: \\(F = C_F p_c A_t\\)"
+  },
+  {
+   "id": "prop-fc-003",
+   "unit": "cycles",
+   "difficulty": "medium",
+   "kind": "card",
+   "front": "Compare gas-generator, staged combustion, expander, and pressure-fed liquid rocket engine cycles.",
+   "back": "Gas-generator: pre-burner drives turbine; exhaust dumped overboard. Low chamber pressure. (Merlin: ~100 bar)\n\nStaged combustion: pre-burner exhaust → main chamber. Higher pressure, higher Isp. (Raptor full-flow: ~300 bar)\n\nExpander: fuel heated in cooling jacket drives turbine. Very efficient; limited to low thrust. (RL-10: Isp≈465 s)\n\nPressure-fed: pressurized tanks push propellant directly. No turbopumps — simple and reliable, low Pc. (Apollo Service Module engine)"
+  },
+  {
+   "id": "prop-tf-001",
+   "unit": "nozzles",
+   "difficulty": "medium",
+   "kind": "tf",
+   "prompt": "Higher combustion chamber pressure generally increases specific impulse for a given nozzle expansion ratio.",
+   "answer": true,
+   "explain": "TRUE. Higher p_c allows a larger expansion ratio nozzle for the same exit/ambient pressure ratio, extracting more energy: $$I_{sp} \\propto \\left[1-\\left(\\frac{p_e}{p_c}\\right)^{(\\gamma-1)/\\gamma}\\right]^{1/2}$$ With larger p_c/p_e, the bracket increases and I_sp improves. This is why staged combustion engines achieve higher I_sp than gas-generator engines."
+  },
+  {
+   "id": "prop-tf-002",
+   "unit": "nozzles",
+   "difficulty": "easy",
+   "kind": "tf",
+   "prompt": "For the same rocket engine, vacuum thrust is higher than sea-level thrust.",
+   "answer": true,
+   "explain": "TRUE. \\(F = \\dot{m}v_e + (p_e-p_a)A_e\\). In vacuum p_a=0: full pressure thrust \\(p_e A_e\\) is positive. At sea level, the \\(-p_a A_e\\) term reduces total thrust. SpaceX Merlin 1D: SL=845 kN, Vacuum=934 kN. Upper-stage nozzles are optimized for vacuum with large expansion ratios."
+  },
+  {
+   "id": "prop-tf-003",
+   "unit": "cycles",
+   "difficulty": "easy",
+   "kind": "tf",
+   "prompt": "In a gas-generator rocket engine cycle, turbine exhaust is fed back into the main combustion chamber.",
+   "answer": false,
+   "explain": "FALSE — that describes staged combustion. In a GAS-GENERATOR cycle, turbine exhaust is dumped overboard at low pressure (or injected into the nozzle at a low-energy point). This wasted exhaust limits chamber pressure to ~100 bar. In staged combustion (Raptor), turbine exhaust at ~170 bar enters the main chamber at ~300 bar."
+  },
+  {
+   "id": "prop-mt-001",
+   "unit": "propellants",
+   "difficulty": "medium",
+   "kind": "match",
+   "prompt": "Match each propellant combination to its approximate vacuum specific impulse:",
+   "pairs": [
+    [
+     "LOX / LH2",
+     "~450 s (Centaur, SLS upper stage)"
+    ],
+    [
+     "LOX / RP-1",
+     "~350 s (Falcon 9 Merlin, Atlas)"
+    ],
+    [
+     "NTO / UDMH",
+     "~315 s (hypergolic, storable)"
+    ],
+    [
+     "Solid propellant",
+     "~280 s (SRBs, simple and high thrust)"
+    ]
+   ],
+   "explain": "I_sp tradeoff: \\(I_{sp} \\propto \\sqrt{T_c/M_w}\\). LH2's low molecular weight wins on specific performance but loses on volumetric performance. Storable hypergolics sacrifice I_sp for reliability — no ignition system needed. Solids trade throttleability for simplicity."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#141418"/>
+  <!-- Rocket body -->
+  <path fill="#d97757" d="M256 72 C256 72 316 136 316 230 L316 316 L256 352 L196 316 L196 230 C196 136 256 72 256 72Z"/>
+  <!-- Exhaust flame -->
+  <path fill="#f97316" d="M224 320 L236 392 L256 368 L276 392 L288 320Z"/>
+  <!-- Left fin -->
+  <path fill="#a78bfa" d="M196 256 L150 302 L196 290Z"/>
+  <!-- Right fin -->
+  <path fill="#a78bfa" d="M316 256 L362 302 L316 290Z"/>
+  <!-- Window outer -->
+  <circle cx="256" cy="216" r="30" fill="#0c0c0f"/>
+  <!-- Window inner -->
+  <circle cx="256" cy="216" r="22" fill="#60a5fa" opacity="0.85"/>
+  <!-- Window highlight -->
+  <circle cx="248" cy="208" r="6" fill="white" opacity="0.4"/>
+</svg>
