@@ -11,25 +11,53 @@ const shuffle = <T,>(a: T[]) => { const r = [...a]; for (let i = r.length - 1; i
 export function Question({ item, onDone }: { item: Item; onDone: (o: Outcome) => void }) {
   const [result, setResult] = useState<null | boolean>(null);
   const [out, setOut] = useState<Outcome | null>(null);
+  const [hintOpen, setHintOpen] = useState(false);
+  // After a wrong answer nothing is revealed until the learner asks.
+  const [showSteps, setShowSteps] = useState(false);
+  const [showAnswer, setShowAnswer] = useState(false);
   const answer = (correct: boolean, grade?: Grade) => {
-    const o: Outcome = { correct, grade: grade ?? (correct ? 2 : 0) };
+    // Using the hint caps a correct answer at "Hard" so spaced repetition brings it back sooner.
+    const o: Outcome = { correct, grade: grade ?? (correct ? (hintOpen ? 1 : 2) : 0) };
     if (item.kind === 'card') { onDone(o); return; } // cards self-grade, no feedback panel
     setResult(correct); setOut(o);
   };
   const cont = () => out && onDone(out);
+  const reveal = result === true || showAnswer; // may the UI show the right answer?
   const explain = 'explain' in item ? item.explain : '';
+  const steps = 'steps' in item ? item.steps : [];
+  const hint = 'hint' in item ? item.hint : '';
 
   return (
     <div class="q" data-item={item.id}>
-      {item.kind === 'mcq' && <McqView item={item} answer={answer} locked={result !== null} />}
-      {item.kind === 'tf' && <TfView item={item} answer={answer} locked={result !== null} />}
+      {item.kind === 'mcq' && <McqView item={item} answer={answer} locked={result !== null} reveal={reveal} />}
+      {item.kind === 'tf' && <TfView item={item} answer={answer} locked={result !== null} reveal={reveal} />}
       {item.kind === 'card' && <CardView item={item} answer={answer} />}
       {item.kind === 'match' && <MatchView item={item} answer={answer} />}
-      {item.kind === 'numeric' && <NumericView item={item} answer={answer} />}
+      {item.kind === 'numeric' && <NumericView item={item} answer={answer} reveal={reveal} />}
+      {result === null && hint && item.kind !== 'card' && (
+        <div class="hint">
+          {hintOpen
+            ? <div class="hint-box" role="note"><b>Hint</b> <Rich text={hint} /></div>
+            : <button type="button" class="btn ghost hint-btn" onClick={() => setHintOpen(true)}>💡 Show hint</button>}
+        </div>
+      )}
       {result !== null && item.kind !== 'card' && (
         <div class={`feedback ${result ? 'ok' : 'bad'}`} role="status">
           <b>{result ? 'Correct' : 'Not quite'}</b>
-          {explain && <div class="explain"><Rich text={explain} /></div>}
+          {!result && !showSteps && !showAnswer && (
+            <div class="ask">
+              {steps.length > 0 && <button type="button" class="btn ghost" onClick={() => setShowSteps(true)}>Show steps</button>}
+              <button type="button" class="btn ghost" onClick={() => setShowAnswer(true)}>Show answer</button>
+            </div>
+          )}
+          {!result && showSteps && steps.length > 0 && (
+            <div class="steps">
+              <b>How to get the answer</b>
+              <ol>{steps.map((st, n) => <li key={n}><Rich text={st} /></li>)}</ol>
+              {!showAnswer && <button type="button" class="btn ghost" onClick={() => setShowAnswer(true)}>Show answer</button>}
+            </div>
+          )}
+          {reveal && explain && <div class="explain"><Rich text={explain} /></div>}
           <button class="btn primary full" autofocus onClick={cont}>Continue</button>
         </div>
       )}
@@ -37,23 +65,23 @@ export function Question({ item, onDone }: { item: Item; onDone: (o: Outcome) =>
   );
 }
 
-function McqView({ item, answer, locked }: { item: Extract<Item, { kind: 'mcq' }>; answer: (c: boolean) => void; locked: boolean }) {
+function McqView({ item, answer, locked, reveal }: { item: Extract<Item, { kind: 'mcq' }>; answer: (c: boolean) => void; locked: boolean; reveal: boolean }) {
   const order = useMemo(() => shuffle(item.choices.map((_, i) => i)), [item.id]);
   const [picked, setPicked] = useState<number | null>(null);
   return (<>
     <h2 class="prompt"><Rich text={item.prompt} /></h2>
     <div class="choices">
       {order.map((ci, n) => {
-        const cls = picked === null ? '' : ci === item.answer ? 'right' : ci === picked ? 'wrong' : '';
+        const cls = picked === null ? '' : ci === picked ? (ci === item.answer ? 'right' : 'wrong') : reveal && ci === item.answer ? 'right' : '';
         return <button key={ci} class={`choice ${cls}`} disabled={locked} onClick={() => { setPicked(ci); answer(ci === item.answer); }}>
           <span class="key">{n + 1}</span><Rich text={item.choices[ci]} /></button>;
       })}
     </div>
   </>);
 }
-function TfView({ item, answer, locked }: { item: Extract<Item, { kind: 'tf' }>; answer: (c: boolean) => void; locked: boolean }) {
+function TfView({ item, answer, locked, reveal }: { item: Extract<Item, { kind: 'tf' }>; answer: (c: boolean) => void; locked: boolean; reveal: boolean }) {
   const [picked, setPicked] = useState<boolean | null>(null);
-  const cls = (v: boolean) => picked === null ? '' : v === item.answer ? 'right' : v === picked ? 'wrong' : '';
+  const cls = (v: boolean) => picked === null ? '' : v === picked ? (v === item.answer ? 'right' : 'wrong') : reveal && v === item.answer ? 'right' : '';
   return (<>
     <p class="kicker">True or false?</p>
     <h2 class="prompt"><Rich text={item.prompt} /></h2>
@@ -101,7 +129,7 @@ function MatchView({ item, answer }: { item: Extract<Item, { kind: 'match' }>; a
     </div>
   </>);
 }
-function NumericView({ item, answer }: { item: Extract<Item, { kind: 'numeric' }>; answer: (c: boolean) => void }) {
+function NumericView({ item, answer, reveal }: { item: Extract<Item, { kind: 'numeric' }>; answer: (c: boolean) => void; reveal: boolean }) {
   const [val, setVal] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const submit = (e: Event) => {
@@ -117,7 +145,7 @@ function NumericView({ item, answer }: { item: Extract<Item, { kind: 'numeric' }
       <span class="units">{item.units}</span>
       <button class="btn primary" disabled={submitted || parseNumber(val) === null}>Check</button>
     </form>
-    {submitted && <p class="dim small">Answer: <b>{item.answer}</b> {item.units} (&plusmn;{item.tol * 100}%)</p>}
+    {submitted && reveal && <p class="dim small">Answer: <b>{item.answer}</b> {item.units} (&plusmn;{item.tol * 100}%)</p>}
   </>);
 }
 

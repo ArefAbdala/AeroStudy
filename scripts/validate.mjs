@@ -15,6 +15,10 @@ for (const f of files) {
     if (!i.unit) err(i.id, 'missing unit');
     if (!['easy', 'medium', 'hard'].includes(i.difficulty)) err(i.id, 'bad difficulty');
     const text = (k) => typeof i[k] === 'string' && i[k].trim().length > 0 || err(i.id, `missing ${k}`);
+    if (i.kind !== 'card') {
+      text('hint');
+      if (!Array.isArray(i.steps) || i.steps.length < 2 || i.steps.some(x => typeof x !== 'string' || !x.trim())) err(i.id, 'steps must be >=2 non-empty strings');
+    }
     switch (i.kind) {
       case 'mcq':
         text('prompt'); text('explain');

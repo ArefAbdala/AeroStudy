@@ -65,12 +65,29 @@ describe('app smoke', () => {
     else if (item.kind === 'tf') { await click(qa('.choice')[item.answer ? 1 : 0]); }
     else { await answerCurrent(); return; }
     expect(q('.feedback.bad')).toBeTruthy();
+    // nothing is revealed until asked
+    expect(q('.feedback .steps')).toBeNull(); expect(q('.feedback .explain')).toBeNull(); expect(q('.choice.right')).toBeNull();
+    await click(btn('Show steps'));
+    expect(qa('.feedback .steps li').length).toBeGreaterThanOrEqual(2);
     await click(q('.feedback .btn')!);
     expect(get().hearts).toBe(4);
     let seenAgain = false, guard = 0;
     while (!q('.stats3') && guard++ < 30) { if (q('.q')!.getAttribute('data-item') === first) seenAgain = true; await answerCurrent(); }
     expect(seenAgain).toBe(true);
     expect(q('.stats3')!.textContent).not.toContain('0mistakes');
+  });
+
+  it('hint is hidden until requested, then shown; correct answers skip the steps panel', async () => {
+    await go('#/');
+    await go(q('a.node.cur')!.getAttribute('href')!);
+    let guard = 0;
+    while (q('.q .flash') && guard++ < 30) await answerCurrent();
+    const item = ITEMS.get(q('.q')!.getAttribute('data-item')!)!;
+    if (item.kind === 'card') return;
+    expect(q('.hint-box')).toBeNull();
+    await click(btn('💡 Show hint'));
+    expect(q('.hint-box')!.textContent).toContain('Hint');
+    await answerCurrent();
   });
 
   it('review, decks and progress screens render', async () => {

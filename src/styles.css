@@ -77,6 +77,14 @@ textarea{resize:vertical}
 .feedback.ok{background:#12301c;border-color:var(--ok)}.feedback.bad{background:#341616;border-color:var(--bad)}
 .feedback.ok>b{color:var(--ok)}.feedback.bad>b{color:var(--bad)}
 .explain{font-size:14px;line-height:1.65;max-height:38vh;overflow:auto;white-space:pre-line}
+.feedback.bad .explain{max-height:22vh}
+.ask{display:flex;gap:8px}.ask .btn{flex:1}
+.hint-btn{align-self:flex-start;font-size:13px;padding:8px 12px}
+.hint-box{padding:10px 12px;border-left:3px solid var(--warn);background:rgba(250,204,21,.08);border-radius:8px;font-size:14px;line-height:1.55}
+.hint-box b{color:var(--warn);margin-right:4px}
+.steps{font-size:14px;line-height:1.6;max-height:34vh;overflow:auto}
+.steps ol{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.explain b.dim{display:block;margin-bottom:2px}
 @keyframes up{from{transform:translateY(16px);opacity:0}}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match>div{display:flex;flex-direction:column;gap:10px}
 .chip{min-height:56px;padding:8px 10px;border-radius:var(--r);background:var(--s1);border:2px solid var(--line);font-size:13.5px;text-align:center;transition:border-color .15s}
